@@ -950,6 +950,20 @@
     }
     .toast.show { display: block; }
 
+    /* 고도화: 항공 추천 배지 · 숙소 태그 · 필터 칩 · 일정표 */
+    .fc-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .fb { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+    .fb.cheap { background: #fef3c7; color: #92400e; }
+    .fb.kid { background: #dcfce7; color: #166534; }
+    .fb.warn { background: #fee2e2; color: #991b1b; }
+    .fb.bag { background: #e0e7ff; color: #3730a3; }
+    .hotel-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .htag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #f0f9ff; color: #0c4a6e; border: 1px solid #bae6fd; }
+    .guide-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .course-card.fly { background: #fffbeb; border: 1px dashed #fcd34d; }
+    .course-card.fly .course-day { color: #b45309; }
+    .itin-note { font-size: 12px; color: #64748b; margin: -4px 0 10px; }
+
     /* 노을 바다 배너 장식 + 따뜻한 모래빛 배경 */
     body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(#fff1e6, #fff7ed 35%, #f0f9ff); }
     .hero-sea { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -1133,6 +1147,7 @@
           <button type="button" data-action="quick-sort" data-sort="TIME_ASC" class="tab-btn active">🛫 시간별 조회</button>
           <button type="button" data-action="quick-sort" data-sort="PRICE_ASC" class="tab-btn">💰 비용별 조회</button>
           <button type="button" data-action="quick-sort" data-sort="RET_TIME_ASC" class="tab-btn">🛬 귀국시간순</button>
+          <button type="button" data-action="quick-sort" data-sort="FAMILY" class="tab-btn">👨‍👩‍👧 가족 추천순</button>
         </div>
       </div>
 
@@ -1213,6 +1228,7 @@
       <div class="help-callout">
         <div class="help-callout-title">📐 항공권 요금 산출 기준 안내</div>
         <ul>
+          <li><strong>표시된 항공편·시간·요금은 비교용 예상 시세</strong>예요. 실제 운항 여부와 요금은 위 예매 사이트에서 꼭 확인하세요.</li>
           <li><strong>대형항공사(FSC):</strong> 성인 100% / 아동(만 24개월~11세) <strong>75%</strong> / 유아(만 24개월 미만) <strong>10%</strong> 적용</li>
           <li><strong>저비용항공사(LCC):</strong> 특가 운임 기준 성인 100% / 아동 <strong>90%</strong> / 유아 <strong>10%</strong> 적용</li>
         </ul>
@@ -1235,7 +1251,7 @@
         </h2>
         <div class="tab-group">
           <button type="button" data-action="guide-tab" data-gtab="ALL" class="tab-btn active">전체 보기</button>
-          <button type="button" data-action="guide-tab" data-gtab="HOTEL" class="tab-btn">🏨 인기 숙소(6곳)</button>
+          <button type="button" data-action="guide-tab" data-gtab="HOTEL" class="tab-btn">🏨 인기 숙소(9곳)</button>
           <button type="button" data-action="guide-tab" data-gtab="FOOD" class="tab-btn">🍽️ 검증 맛집</button>
           <button type="button" data-action="guide-tab" data-gtab="SPOT" class="tab-btn">🎡 관광·쇼핑·즐길거리</button>
           <button type="button" data-action="guide-tab" data-gtab="COURSE" class="tab-btn">🗺️ 추천 코스</button>
@@ -1263,9 +1279,10 @@
 
       <div id="hotelGuideBlock" style="margin-bottom: 22px;">
         <div class="guide-subhead">
-          <strong style="font-size:14px; color:#1e293b;">🏨 등급별 가족 인기 숙소 6선 (선택 시 1박 단가 즉시 반영)</strong>
-          <span class="guide-badge">가성비 · 4성급 · 5성급 각 2곳</span>
+          <strong style="font-size:14px; color:#1e293b;">🏨 등급별 가족 인기 숙소 9선 (선택 시 1박 단가 즉시 반영)</strong>
+          <span class="guide-badge">가성비 · 4성급 · 5성급 각 3곳</span>
         </div>
+        <div class="guide-chips" id="hotelChips"></div>
         <div id="hotelGuideGrid" class="hotel-grid"></div>
       </div>
 
@@ -1287,9 +1304,11 @@
 
       <div id="courseBlock">
         <div class="guide-subhead">
-          <strong style="font-size:14px; color:#1e293b;">🗺️ 가족 맞춤형 3일 핵심 동선</strong>
-          <span class="guide-badge">이동 피로도 최소화</span>
+          <strong style="font-size:14px; color:#1e293b;">🗺️ 가족 맞춤 일정표</strong>
+          <span class="guide-badge">여행 기간 · 항공 시간 자동 반영</span>
         </div>
+        <div class="guide-chips" id="courseChips"></div>
+        <div class="itin-note" id="itinNote"></div>
         <div id="courseList" class="course-list"></div>
       </div>
 
@@ -1703,6 +1722,247 @@
       }
     };
 
+    /* ================= 고도화 데이터: 항공편·숙소·맛집·즐길거리·테마 코스 추가 ================= */
+    (function () {
+      var LCC15 = '위탁수하물 15kg 포함', LCC0 = '기내수하물 기본 (위탁별도)', FSC = '기내식 · 수하물 23kg';
+      function slotOf(t) { var h = parseInt(t.slice(0, 2), 10); return h >= 6 && h < 12 ? 'MORNING' : (h >= 12 && h < 18 ? 'AFTERNOON' : 'EVENING'); }
+      var MORE = {
+        fukuoka: {
+          flights: [
+            { id: 'fuk-7', airline: '에어서울', carrierType: 'LCC', type: LCC15, depTime: '10:20', arrTime: '11:40', retDep: '12:40', retArr: '14:05', durationMin: 80, adultPrice: 205000 },
+            { id: 'fuk-8', airline: '이스타항공', carrierType: 'LCC', type: LCC15, depTime: '12:05', arrTime: '13:25', retDep: '14:25', retArr: '15:50', durationMin: 80, adultPrice: 209000 },
+            { id: 'fuk-9', airline: '대한항공', carrierType: 'FSC', type: FSC, depTime: '18:55', arrTime: '20:15', retDep: '09:00', retArr: '10:25', durationMin: 80, adultPrice: 335000 }
+          ],
+          hotels: [
+            { id: 'fuk-h7', tier: 'budget', tierLabel: '가성비 역앞', name: '호텔 포르자 하카타에키 하카타구치', area: '하카타역 하카타출구 도보 3분', features: '하카타역 바로 앞이라 공항 지하철·근교 열차 이동이 편한 깔끔한 가성비 호텔', rate: 125000, query: 'Hotel Forza Hakata-eki Hakata-guchi' },
+            { id: 'fuk-h8', tier: 'standard', tierLabel: '4성급 텐진 중심', name: '니시테츠 그랜드 호텔', area: '텐진 중심 · 텐진 지하상가 도보 3분', features: '텐진 쇼핑가와 후쿠오카 성터 사이에 있는 전통 시티호텔, 쇼핑·맛집 동선 최고', rate: 230000, query: 'Nishitetsu Grand Hotel Fukuoka' },
+            { id: 'fuk-h9', tier: 'luxury', tierLabel: '5성급 최신 럭셔리', name: '더 리츠칼튼 후쿠오카', area: '텐진 다이묘 가든 시티 상층부', features: '2023년 문을 연 최신 럭셔리 호텔, 고층 시티뷰와 실내 수영장·스파로 특별한 가족 기념 숙박', rate: 650000, query: 'The Ritz-Carlton Fukuoka' }
+          ],
+          foods: [
+            { name: '하카타 잇푸도 다이묘 본점', cat: '돈코츠 라멘', menu: '시로마루·아카마루 라멘 (1인 약 1,000엔대)', area: '텐진역 도보 10분 · 다이묘 거리', reason: '1985년 문을 연 잇푸도 1호점, 국물이 부드러워 라멘 입문용으로 좋음', tip: '이치란과 맛을 비교해 보면 가족끼리 재밌는 라멘 투표가 됩니다.', mapQuery: 'Ippudo Daimyo Honten Fukuoka' },
+            { name: '나카스 야타이 (포장마차 거리)', cat: '포장마차 야식', menu: '야키토리·교자·라멘 등 가게마다 다름', area: '나카스 강변 · 텐진 일대', reason: '후쿠오카에서만 볼 수 있는 강변 포장마차 문화, 어른들 저녁 반주 코스', tip: '한 가게에 8~10석 정도라 11명은 2~3팀으로 나눠 앉으세요. 저녁 6시 전후로 문을 엽니다.', mapQuery: 'Nakasu Yatai Fukuoka' },
+            { name: '아이보리시 후쿠오카 본점', cat: '프렌치토스트 카페', menu: '과일·아이스크림 프렌치토스트', area: '텐진 다이묘 거리', reason: '폭신한 프렌치토스트로 아이들 간식 만족도가 높은 디저트 카페', tip: '주말 오후엔 대기가 있어 오전 방문을 추천합니다.', mapQuery: 'Ivorish Fukuoka' }
+          ],
+          spots: [
+            { name: '후쿠오카 타워 & 모모치 해변', cat: '전망대·해변', highlight: '234m 전망대 야경 + 바로 앞 인공 해변 산책', area: '텐진·하카타에서 버스 20분', tip: '해 질 녘 해변을 걷다가 전망대에 오르면 노을과 야경을 함께 볼 수 있어요.', mapQuery: 'Fukuoka Tower' },
+            { name: '오호리 공원 & 후쿠오카 성터', cat: '공원·산책', highlight: '호수 둘레 2km 산책로 + 오리배 + 성터 전망', area: '오호리코엔역 바로 앞', tip: '호숫가 놀이터와 카페가 있어 아이들 쉬어가기 좋습니다.', mapQuery: 'Ohori Park Fukuoka' },
+            { name: '노코노시마 아일랜드 파크', cat: '꽃섬·자연', highlight: '계절마다 바뀌는 꽃밭과 바다 전망, 옛 거리를 재현한 마을', area: '메이노하마 여객선 터미널에서 배 10분', tip: '배·섬 버스·입장을 묶은 연계 승차권을 사면 편합니다.', mapQuery: 'Nokonoshima Island Park' }
+          ],
+          themes: {
+            KIDS: [
+              { title: '마린월드 수족관 & 페리', route: '하카타항 → 페리로 우미노나카미치 → 마린월드 돌고래·바다사자 쇼 → 해변공원 산책', tip: '페리 자체가 아이들에겐 놀이기구라 이동부터 신나요.' },
+              { title: '라라포트 건담 & 키자니아', route: '라라포트 후쿠오카(실물 건담·키자니아) → 푸드코트 점심 → 캐널시티 분수쇼', tip: '키자니아는 사전 예약하면 원하는 직업 체험을 더 많이 할 수 있어요.' },
+              { title: '오호리 공원 & 모모치 해변', route: '오호리 공원 놀이터·오리배 → 후쿠오카 타워 → 모모치 해변 노을', tip: '평지 산책 위주라 유모차 이동도 편합니다.' }
+            ],
+            RELAX: [
+              { title: '유후인 온천 마을', route: '하카타역 → 특급열차로 유후인 → 긴린코 호수 → 유노츠보 거리 → 당일 온천', tip: '열차 좌석은 미리 예약해야 3가족이 함께 앉을 수 있어요.' },
+              { title: '다자이후 & 야나가와 뱃놀이', route: '다자이후 텐만구 참배 → 야나가와 수로 뱃놀이 → 장어 덮밥 점심', tip: '니시테츠 열차 할인 패키지를 이용하면 교통비가 줄어요.' },
+              { title: '성터 산책 & 나카스 포장마차', route: '오호리 공원 → 후쿠오카 성터 → 하카타 마치야 거리 → 나카스 야타이 저녁', tip: '걷는 양이 적고 쉬어갈 곳이 많은 코스예요.' }
+            ]
+          }
+        },
+        osaka: {
+          flights: [
+            { id: 'osa-7', airline: '에어서울', carrierType: 'LCC', type: LCC15, depTime: '07:45', arrTime: '09:35', retDep: '10:35', retArr: '12:25', durationMin: 110, adultPrice: 239000 },
+            { id: 'osa-8', airline: '이스타항공', carrierType: 'LCC', type: LCC15, depTime: '12:20', arrTime: '14:10', retDep: '15:10', retArr: '17:00', durationMin: 110, adultPrice: 229000 },
+            { id: 'osa-9', airline: '에어부산', carrierType: 'LCC', type: LCC15, depTime: '16:30', arrTime: '18:20', retDep: '19:20', retArr: '21:10', durationMin: 110, adultPrice: 249000 }
+          ],
+          hotels: [
+            { id: 'osa-h7', tier: 'budget', tierLabel: '가성비 우메다', name: '호텔 비스키오 오사카 바이 그란비아', area: 'JR 오사카역 도보 1분 · 우메다', features: '우메다 백화점·식당가와 붙어 있어 비 오는 날에도 이동이 편한 가성비 호텔', rate: 165000, query: 'Hotel Vischio Osaka by GRANVIA' },
+            { id: 'osa-h8', tier: 'standard', tierLabel: '4성급 USJ 오피셜', name: '호텔 게이한 유니버설 타워', area: '유니버설시티역 바로 앞', features: 'USJ 오피셜 호텔, 고층 객실에서 오사카만 전망 + 공항 리무진 정차로 이동 편리', rate: 280000, query: 'Hotel Keihan Universal Tower' },
+            { id: 'osa-h9', tier: 'luxury', tierLabel: '5성급 시티뷰', name: '콘래드 오사카', area: '나카노시마 · 히고바시역 직결', features: '40층 스카이 로비와 넓은 객실, 실내 수영장을 갖춘 오사카 대표 럭셔리 호텔', rate: 520000, query: 'Conrad Osaka' }
+          ],
+          foods: [
+            { name: '쿠시카츠 다루마 신세카이 총본점', cat: '쿠시카츠', menu: '소고기·새우·메추리알 꼬치튀김 (1인 약 2,000엔)', area: '신세카이 · 츠텐카쿠 인근', reason: '오사카 명물 꼬치튀김, 아이들이 직접 골라 먹는 재미가 있음', tip: '소스는 두 번 찍기 금지! 양배추로 떠서 뿌리면 됩니다.', mapQuery: 'Kushikatsu Daruma Shinsekai' },
+            { name: '쿠쿠루 도톤보리 본점', cat: '타코야키', menu: '큼직한 문어 타코야키 8알', area: '도톤보리 중심가', reason: '걸어 다니며 먹는 간식이라 이동 중 아이들 출출할 때 딱', tip: '갓 나온 건 속이 매우 뜨거우니 아이 것은 식혀서 주세요.', mapQuery: 'Kukuru Dotonbori' },
+            { name: '리쿠로 오지상 치즈케이크 난바 본점', cat: '디저트', menu: '갓 구운 수플레 치즈케이크 (한 판 약 1,000엔대)', area: '난바역 인근', reason: '흔들리는 폭신한 치즈케이크, 숙소 야식·선물용으로 인기', tip: '종이 울리며 갓 구운 케이크가 나올 때 사면 따끈해요.', mapQuery: 'Rikuro Ojisan Namba' }
+          ],
+          spots: [
+            { name: '오사카성 공원 & 고자부네 유람선', cat: '역사·공원', highlight: '천수각 전망 + 해자를 도는 황금 지붕 배', area: '오사카조코엔역 / 다니마치욘초메역', tip: '천수각 엘리베이터는 대기가 길 수 있어 오전 일찍 가세요.', mapQuery: 'Osaka Castle' },
+            { name: '우메다 스카이빌딩 공중정원', cat: '전망대', highlight: '두 빌딩을 잇는 173m 원형 옥상 전망대', area: '오사카·우메다역 도보 10분', tip: '해 질 무렵 올라가면 노을과 야경을 한 번에 봐요.', mapQuery: 'Umeda Sky Building' },
+            { name: '니프렐 & 엑스포시티', cat: '체험형 생물관·쇼핑', highlight: '동물을 가까이 보는 체험형 생물관 + 대형 관람차 + 쇼핑몰', area: '반파쿠기넨코엔역 도보 2분', tip: '바로 옆 반파쿠 공원·태양의 탑까지 하루 코스로 묶기 좋아요.', mapQuery: 'NIFREL Osaka' }
+          ],
+          themes: {
+            KIDS: [
+              { title: 'USJ 슈퍼 닌텐도 월드', route: '오픈런 → 마리오카트 → 요시 어드벤처 → 미니언 파크 → 시티워크 저녁', tip: '익스프레스 패스나 입장 확약권을 미리 사야 닌텐도 월드에 확실히 들어가요.' },
+              { title: '가이유칸 & 레고랜드 디스커버리 센터', route: '가이유칸 고래상어 → 레고랜드 디스커버리 센터 → 덴포잔 대관람차', tip: '모두 덴포잔 한 구역이라 이동이 거의 없어요.' },
+              { title: '니프렐 & 엑스포시티', route: '니프렐 → 엑스포시티 관람차 → 반파쿠 공원 태양의 탑', tip: '쇼핑몰 안에 식당이 많아 11명 식사 걱정이 없어요.' }
+            ],
+            RELAX: [
+              { title: '교토 아라시야마', route: '대나무숲 → 도게츠교 → 사가노 토롯코 열차 → 유도후 점심', tip: '토롯코 열차는 미리 예매해야 함께 앉을 수 있어요.' },
+              { title: '나라 사슴공원 & 도다이지', route: '나라공원 사슴 센베이 → 도다이지 대불 → 나라마치 골목 산책', tip: '평지라 부모님 걷기 편하고 아이들도 사슴에 신나요.' },
+              { title: '오사카성 & 고자부네 + 우메다 노을', route: '오사카성 천수각 → 고자부네 유람선 → 우메다 스카이빌딩 노을', tip: '유람선은 앉아서 구경하는 20분 코스라 쉬어가기 좋아요.' }
+            ]
+          }
+        },
+        tokyo: {
+          flights: [
+            { id: 'tyo-6', airline: '진에어 (나리타)', carrierType: 'LCC', type: LCC15, depTime: '07:05', arrTime: '09:35', retDep: '10:35', retArr: '13:20', durationMin: 150, adultPrice: 289000 },
+            { id: 'tyo-7', airline: '에어서울 (나리타)', carrierType: 'LCC', type: LCC15, depTime: '11:25', arrTime: '13:55', retDep: '14:55', retArr: '17:40', durationMin: 150, adultPrice: 279000 },
+            { id: 'tyo-8', airline: '이스타항공 (나리타)', carrierType: 'LCC', type: LCC15, depTime: '13:15', arrTime: '15:45', retDep: '16:45', retArr: '19:25', durationMin: 150, adultPrice: 269000 },
+            { id: 'tyo-9', airline: 'ZIPAIR (나리타)', carrierType: 'LCC', type: LCC0, depTime: '14:50', arrTime: '17:15', retDep: '09:55', retArr: '12:35', durationMin: 145, adultPrice: 259000 }
+          ],
+          hotels: [
+            { id: 'tyo-h7', tier: 'budget', tierLabel: '가성비 아파트형', name: '미마루 도쿄 우에노 노스', area: '우에노역 · 이리야역 인근', features: '주방·거실이 있는 아파트형 객실이라 가족이 한 방에 모이기 좋고 우에노 동물원 접근이 편함', rate: 210000, query: 'MIMARU Tokyo Ueno North' },
+            { id: 'tyo-h8', tier: 'standard', tierLabel: '4성급 디즈니 파트너', name: '도쿄베이 마이하마 호텔', area: '도쿄 디즈니 리조트 내 (베이사이드역)', features: '디즈니 리조트 라인으로 파크 이동이 편한 파트너 호텔, 가족 다인실 선택 가능', rate: 330000, query: 'Tokyo Bay Maihama Hotel' },
+            { id: 'tyo-h9', tier: 'luxury', tierLabel: '5성급 디즈니 직영', name: '도쿄 디즈니랜드 호텔', area: '디즈니랜드 정문 바로 앞', features: '파크 정문 앞 디즈니 직영 호텔, 캐릭터 객실과 퍼레이드 후 바로 휴식', rate: 750000, query: 'Tokyo Disneyland Hotel' }
+          ],
+          foods: [
+            { name: '츠키지 장외시장', cat: '시장 먹거리', menu: '참치 덮밥·달걀말이·해산물 꼬치', area: '츠키지역 / 츠키지시조역 도보 3분', reason: '아침 시장을 구경하며 이것저것 맛보는 도쿄 먹방 성지', tip: '대부분 오후 2시쯤 문을 닫으니 오전에 가세요.', mapQuery: 'Tsukiji Outer Market' },
+            { name: '츠키시마 몬자 스트리트', cat: '몬자야키', menu: '명란 떡 치즈 몬자야키 (1판 약 1,500엔)', area: '츠키시마역 7번 출구', reason: '철판에서 직접 만들어 먹는 도쿄 향토 요리, 아이들이 체험처럼 즐김', tip: '가게가 수십 곳 모여 있어 3가족이 나눠 앉기 쉬워요.', mapQuery: 'Tsukishima Monja Street' },
+            { name: '포켓몬 카페 (니혼바시)', cat: '캐릭터 카페', menu: '포켓몬 모양 플레이트·음료', area: '니혼바시 다카시마야 S.C. 동관 5층', reason: '피카츄 등장 이벤트와 캐릭터 메뉴로 아이들 최고 인기', tip: '공식 사이트 예약이 약 한 달 전에 열리고 금방 마감돼요.', mapQuery: 'Pokemon Cafe Tokyo Nihonbashi' }
+          ],
+          spots: [
+            { name: '우에노 동물원 & 국립과학박물관', cat: '동물원·박물관', highlight: '코끼리·고릴라·북극곰 + 바로 옆 과학박물관 실물 공룡 골격', area: '우에노역 공원 출구 도보 5분', tip: '동물원은 월요일 휴원이라 일정 짤 때 확인하세요.', mapQuery: 'Ueno Zoo' },
+            { name: '산리오 퓨로랜드', cat: '실내 캐릭터 테마파크', highlight: '헬로키티·마이멜로디 퍼레이드와 쇼, 실내라 날씨 무관', area: '게이오 다마센터역 도보 5분 (신주쿠에서 약 40분)', tip: '미취학·초등 저학년 아이들 만족도가 특히 높아요.', mapQuery: 'Sanrio Puroland' },
+            { name: '도쿄 스카이트리 & 스미다 수족관', cat: '전망·수족관', highlight: '350m 전망 데크 + 펭귄 수족관 + 소라마치 쇼핑몰', area: '오시아게역 직결', tip: '수족관·쇼핑몰이 한 건물이라 비 오는 날 코스로 좋아요.', mapQuery: 'Sumida Aquarium' }
+          ],
+          themes: {
+            KIDS: [
+              { title: '도쿄 디즈니랜드', route: '마이하마역 → 판타지랜드 → 낮 퍼레이드 → 야간 퍼레이드·불꽃', tip: '디즈니 앱에서 프리미어 액세스·스탠바이 패스를 미리 확인하세요.' },
+              { title: '산리오 퓨로랜드 or 해리포터 스튜디오', route: '어린 아이 팀은 퓨로랜드, 큰 아이 팀은 해리포터 스튜디오 → 저녁에 신주쿠에서 합류', tip: '나이대별로 나눠 움직이면 모두 만족도가 높아요.' },
+              { title: '우에노 동물원 & 과학박물관', route: '우에노 동물원 → 국립과학박물관 공룡 → 아메요코 시장 간식', tip: '공원 안에 모두 있어 이동이 짧아요.' }
+            ],
+            RELAX: [
+              { title: '하코네 당일 온천', route: '신주쿠 → 특급 로망스카 → 등산열차·로프웨이 → 아시노코 해적선 → 당일 온천', tip: '하코네 프리패스 하나로 대부분의 교통이 해결돼요.' },
+              { title: '아사쿠사 & 스미다강 수상버스', route: '센소지 → 스미다강 수상버스 → 하마리큐 정원 → 긴자 저녁', tip: '배를 타고 이동해 걷는 양이 적어요.' },
+              { title: '메이지 신궁 & 오모테산도', route: '메이지 신궁 숲길 → 오모테산도 카페 → 시부야 스카이 노을', tip: '숲길 산책은 아침 일찍이 한적하고 시원해요.' }
+            ]
+          }
+        },
+        danang: {
+          flights: [
+            { id: 'dad-6', airline: '진에어', carrierType: 'LCC', type: LCC15, depTime: '10:25', arrTime: '13:15', retDep: '14:20', retArr: '20:45', durationMin: 280, adultPrice: 345000 },
+            { id: 'dad-7', airline: '베트남항공', carrierType: 'FSC', type: FSC, depTime: '10:50', arrTime: '13:40', retDep: '14:45', retArr: '21:10', durationMin: 280, adultPrice: 440000 },
+            { id: 'dad-8', airline: '에어부산', carrierType: 'LCC', type: LCC15, depTime: '19:45', arrTime: '22:35', retDep: '23:35', retArr: '06:00', durationMin: 275, adultPrice: 315000 },
+            { id: 'dad-9', airline: '이스타항공', carrierType: 'LCC', type: LCC15, depTime: '22:05', arrTime: '00:55', retDep: '01:55', retArr: '08:20', durationMin: 275, adultPrice: 305000 }
+          ],
+          hotels: [
+            { id: 'dad-h7', tier: 'budget', tierLabel: '가성비 스위트', name: '퓨전 스위트 다낭 비치', area: '미케비치 북쪽 해변 앞', features: '전 객실 스위트형에 루프탑 수영장, 조식을 원하는 시간에 먹는 콘셉트라 아이 동반 아침이 여유로움', rate: 105000, query: 'Fusion Suites Da Nang' },
+            { id: 'dad-h8', tier: 'standard', tierLabel: '4성급 강변 시내', name: '노보텔 다낭 프리미어 한리버', area: '한강변 중심가 · 용다리 도보권', features: '시내 중심 강변 뷰와 수영장, 한시장·카페 거리 이동이 편한 시티 호텔', rate: 170000, query: 'Novotel Danang Premier Han River' },
+            { id: 'dad-h9', tier: 'luxury', tierLabel: '5성급 해변 빌라', name: '프리미어 빌리지 다낭 리조트', area: '미케비치 남단 해변', features: '개인 수영장이 딸린 여러 베드룸 해변 빌라 (빌라 1채 요금이라 객실 수 계산과 다를 수 있어요)', rate: 400000, query: 'Premier Village Danang Resort' }
+          ],
+          foods: [
+            { name: '피자 포피스 다낭', cat: '수제 치즈 피자', menu: '부라타 치즈 피자 · 게살 크림 파스타', area: '다낭 시내 (한강 서쪽)', reason: '직접 만든 치즈로 유명한 피자집, 현지 음식에 지친 아이들 구원 메뉴', tip: '인기 매장이라 공식 사이트로 예약하세요.', mapQuery: "Pizza 4P's Da Nang" },
+            { name: '반미 프엉 (호이안)', cat: '반미', menu: '고기·햄 반미 (약 3,000원)', area: '호이안 올드타운 북쪽', reason: '여행자들 사이에서 가장 유명한 반미집', tip: '호이안 오후 일정 때 간식으로 들르세요.', mapQuery: 'Banh Mi Phuong Hoi An' },
+            { name: '하이산 베 만', cat: '로컬 해산물', menu: '조개·새우·게를 골라 원하는 조리법으로', area: '미케비치 해변 앞 보응우옌잡 거리', reason: '수조에서 직접 골라 무게로 계산하는 현지식 해산물 식당', tip: '주문 전에 kg당 가격을 꼭 확인하세요.', mapQuery: 'Hai San Be Man Da Nang' }
+          ],
+          spots: [
+            { name: '오행산 (마블 마운틴)', cat: '동굴·사원', highlight: '대리석 산 속 동굴 사원 + 엘리베이터로 오르는 전망대', area: '다낭 시내에서 남쪽 차량 20분 (호이안 가는 길)', tip: '호이안 가는 길에 1~2시간 들르기 좋아요.', mapQuery: 'Marble Mountains Da Nang' },
+            { name: '선짜 반도 링응사', cat: '사원·전망', highlight: '67m 해수관음상 + 다낭 해안 전망', area: '미케비치에서 차량 20분', tip: '사원이라 민소매·짧은 바지는 피하세요.', mapQuery: 'Linh Ung Pagoda Son Tra' },
+            { name: '빈원더스 남호이안', cat: '테마파크·사파리', highlight: '리버 사파리 + 워터파크 + 놀이기구', area: '다낭에서 차량 약 1시간', tip: '하루 종일 걸리니 일정 하루를 통째로 잡으세요.', mapQuery: 'VinWonders Nam Hoi An' }
+          ],
+          themes: {
+            KIDS: [
+              { title: '바나힐 판타지파크', route: '케이블카 → 골든브릿지 → 실내 놀이공원 판타지파크 → 알파인 코스터', tip: '산 위는 선선하니 얇은 겉옷을 챙기세요.' },
+              { title: '빈원더스 남호이안', route: '리버 사파리 → 워터파크 → 놀이기구 → 저녁 쇼', tip: '수영복과 갈아입을 옷을 꼭 챙기세요.' },
+              { title: '미케비치 물놀이 & 대관람차', route: '미케비치 오전 물놀이 → 리조트 키즈클럽 → 선월드 다낭 원더스 대관람차 야경', tip: '한낮엔 실내나 수영장에서 쉬고 해 질 녘에 움직이세요.' }
+            ],
+            RELAX: [
+              { title: '리조트 휴식 & 스파', route: '리조트 조식·수영장 → 점심 → 단체 스파·마사지 → 해변 저녁', tip: '스파는 11명 동시 예약 시 픽업을 해주는 곳이 많아요.' },
+              { title: '오행산 & 호이안', route: '오행산 동굴 사원 → 호이안 올드타운 → 투본강 소원배', tip: '오후 늦게 호이안에 들어가야 덜 덥고 야경까지 봐요.' },
+              { title: '링응사 & 한강 야경', route: '선짜반도 링응사 → 한시장 → 한강 야경 크루즈 · 용다리', tip: '주말 밤 9시엔 용다리 불·물 쇼가 열려요.' }
+            ]
+          }
+        },
+        hanoi: {
+          flights: [
+            { id: 'han-6', airline: '진에어', carrierType: 'LCC', type: LCC15, depTime: '10:05', arrTime: '12:55', retDep: '14:05', retArr: '20:15', durationMin: 270, adultPrice: 325000 },
+            { id: 'han-7', airline: '티웨이항공', carrierType: 'LCC', type: LCC15, depTime: '19:40', arrTime: '22:30', retDep: '23:40', retArr: '05:50', durationMin: 265, adultPrice: 305000 },
+            { id: 'han-8', airline: '비엣젯항공', carrierType: 'LCC', type: LCC0, depTime: '22:20', arrTime: '01:10', retDep: '02:30', retArr: '08:40', durationMin: 265, adultPrice: 275000 }
+          ],
+          hotels: [
+            { id: 'han-h7', tier: 'budget', tierLabel: '가성비 루프탑', name: '페리도트 그랜드 럭셔리 부티크 호텔', area: '호안끼엠 구시가지 북쪽', features: '루프탑 수영장·바가 있고 구시가지 맛집·야시장을 걸어서 다니기 좋은 부티크 호텔', rate: 115000, query: 'Peridot Grand Luxury Boutique Hotel Hanoi' },
+            { id: 'han-h8', tier: 'standard', tierLabel: '4.5성급 부티크', name: '호텔 드 로페라 하노이 엠갤러리', area: '오페라 하우스 · 호안끼엠 호수 인근', features: '프렌치 콜로니얼 감성의 부티크 호텔, 호안끼엠 호수와 쇼핑가가 걸어서 가까움', rate: 190000, query: "Hotel de l'Opera Hanoi MGallery" },
+            { id: 'han-h9', tier: 'luxury', tierLabel: '5성급 대형 리조트형', name: 'JW 메리어트 호텔 하노이', area: '미딩 신도시 (국립컨벤션센터 옆)', features: '대형 실내 수영장과 넓은 객실, 공항까지 시내보다 가까워 마지막 날 이동이 편함', rate: 280000, query: 'JW Marriott Hotel Hanoi' }
+          ],
+          foods: [
+            { name: '짜까 탕롱', cat: '하노이 생선요리', menu: '강황 생선구이 + 딜 · 쌀국수', area: '구시가지 드엉탄 거리', reason: '하노이 대표 향토 요리를 테이블 화로에서 구워 먹는 집', tip: '딜 향이 강하니 아이 것은 허브를 빼달라고 하세요.', mapQuery: 'Cha Ca Thang Long Hanoi' },
+            { name: '카페 쟝 (Cafe Giang)', cat: '에그커피', menu: '에그커피 · 에그코코아 (약 2,000원)', area: '호안끼엠 호수 북쪽 골목', reason: '에그커피 원조로 알려진 카페, 아이들은 에그코코아', tip: '입구가 좁은 골목 안이라 지도를 보고 찾아가세요.', mapQuery: 'Cafe Giang Hanoi' },
+            { name: '반미 25', cat: '반미', menu: '반미 믹스 · 치즈 반미', area: '구시가지 항까 거리', reason: '깔끔하고 외국인 입맛에 맞아 첫 반미로 좋음', tip: '맞은편 좌석 매장에서 앉아서 먹을 수 있어요.', mapQuery: 'Banh Mi 25 Hanoi' }
+          ],
+          spots: [
+            { name: '문묘 (반미에우)', cat: '역사 유적', highlight: '베트남 최초 대학 유적 + 고즈넉한 정원', area: '호안끼엠에서 차량 10분', tip: '아이 학업 기원 가족사진 찍기 좋아요.', mapQuery: 'Temple of Literature Hanoi' },
+            { name: '베트남 민족학 박물관', cat: '박물관', highlight: '여러 민족의 전통 가옥을 실제 크기로 옮겨 놓은 야외 전시', area: '꺼우저이 지역 (시내 차량 20~30분)', tip: '야외 가옥 사이를 돌아다닐 수 있어 아이들도 지루해하지 않아요.', mapQuery: 'Vietnam Museum of Ethnology' },
+            { name: '닌빈 짱안 보트 투어', cat: '자연 유산', highlight: '바위산 사이 동굴을 지나는 나룻배 투어 (육지의 하롱베이)', area: '하노이에서 차량 약 2시간', tip: '배 한 척에 4~5명이라 가족별로 나눠 타요.', mapQuery: 'Trang An Ninh Binh' }
+          ],
+          themes: {
+            KIDS: [
+              { title: '수상인형극 & 구시가지', route: '호안끼엠 호수 → 탕롱 수상인형극 → 구시가지 주말 야시장', tip: '인형극은 50분이라 어린 아이도 집중해서 봐요.' },
+              { title: '롯데몰 웨스트레이크 & 서호', route: '롯데몰 웨스트레이크 아쿠아리움 → 쇼핑몰 키즈시설 → 서호 산책', tip: '에어컨 실내 위주라 더운 날 코스로 좋아요.' },
+              { title: '민족학 박물관 & 기찻길 마을', route: '베트남 민족학 박물관 → 점심 → 기찻길 마을 카페에서 기차 구경', tip: '기차 시간표를 확인하고 카페 테라스에 앉아 안전하게 봐요.' }
+            ],
+            RELAX: [
+              { title: '하롱베이 데이 크루즈', route: '하노이 출발 → 하롱베이 크루즈 선상 점심 → 동굴·전망대', tip: '단독 리무진 밴으로 예약하면 이동이 편해요.' },
+              { title: '닌빈 짱안 & 항무아', route: '짱안 나룻배 → 바이딘 사원 → 항무아 전망대', tip: '항무아는 계단이 많아 부모님은 아래에서 쉬셔도 좋아요.' },
+              { title: '문묘 & 호안끼엠 힐링', route: '문묘 → 호안끼엠 호수 산책 → 에그커피 → 발마사지', tip: '마지막 날 짐을 맡기고 마사지 후 공항으로 가면 편해요.' }
+            ]
+          }
+        },
+        phuquoc: {
+          flights: [
+            { id: 'pqc-5', airline: '비엣젯항공', carrierType: 'LCC', type: LCC0, depTime: '22:10', arrTime: '01:55', retDep: '02:55', retArr: '10:25', durationMin: 320, adultPrice: 349000 },
+            { id: 'pqc-6', airline: '베트남항공', carrierType: 'FSC', type: FSC, depTime: '17:20', arrTime: '21:05', retDep: '22:15', retArr: '05:45', durationMin: 325, adultPrice: 520000 }
+          ],
+          hotels: [
+            { id: 'pqc-h7', tier: 'budget', tierLabel: '가성비 정글 리조트', name: '라하나 리조트 푸꾸옥', area: '즈엉동 시내 언덕 위', features: '정글 속 방갈로 감성과 수영장, 야시장·시내까지 차량 5분 거리', rate: 100000, query: 'Lahana Resort Phu Quoc' },
+            { id: 'pqc-h8', tier: 'standard', tierLabel: '4.5성급 북부 리조트', name: '래디슨 블루 리조트 푸꾸옥', area: '북부 해변 · 그랜드월드·빈원더스 인근', features: '대형 라군 수영장과 키즈클럽, 북부 테마파크 이동이 편한 가족 리조트', rate: 220000, query: 'Radisson Blu Resort Phu Quoc' },
+            { id: 'pqc-h9', tier: 'luxury', tierLabel: '5성급 디자인 리조트', name: 'JW 메리어트 푸꾸옥 에메랄드 베이', area: '남부 켐 비치', features: '옛 대학 캠퍼스 콘셉트로 꾸민 디자인 리조트, 해변과 여러 수영장으로 사진 맛집', rate: 600000, query: 'JW Marriott Phu Quoc Emerald Bay' }
+          ],
+          foods: [
+            { name: '라 커이 (Ra Khơi)', cat: '해산물', menu: '성게구이 · 가리비 · 해산물 볶음밥', area: '즈엉동 시내', reason: '현지 해산물을 깔끔한 실내에서 먹을 수 있는 식당', tip: '저녁엔 붐비니 조금 일찍 가세요.', mapQuery: 'Ra Khoi Phu Quoc' },
+            { name: '크랩 하우스 푸꾸옥', cat: '게 요리', menu: '칠리 크랩 · 버터 갈릭 크랩', area: '즈엉동 시내', reason: '게를 여러 소스로 즐기는 집, 단체석이 넉넉함', tip: '게 크기·무게별 가격을 주문 전에 확인하세요.', mapQuery: 'Crab House Phu Quoc' },
+            { name: '함닌 어촌 마을 해산물', cat: '어촌 체험', menu: '꽃게 · 성게 · 조개 즉석 요리', area: '동쪽 해안 함닌 (시내 차량 20분)', reason: '바다 위 나무 다리 끝 식당에서 먹는 현지 어촌 체험', tip: '진주 가게가 많은데 가격 흥정이 필요해요.', mapQuery: 'Ham Ninh Fishing Village' }
+          ],
+          spots: [
+            { name: '사오 비치', cat: '해변', highlight: '하얀 모래와 맑은 바다로 유명한 해변', area: '남동쪽 (즈엉동 차량 약 40분)', tip: '혼똔섬 케이블카와 같은 남부라 묶어서 가세요.', mapQuery: 'Sao Beach Phu Quoc' },
+            { name: '안터이 군도 호핑 투어', cat: '스노클링·보트', highlight: '배를 타고 섬 사이를 돌며 스노클링 · 낚시', area: '남부 안터이 항구', tip: '아이는 구명조끼 사이즈를 미리 확인하세요.', mapQuery: 'An Thoi Islands' },
+            { name: '호국사', cat: '사원·전망', highlight: '바다를 내려다보는 언덕 위 큰 사원', area: '동쪽 해안 (즈엉동 차량 30분)', tip: '아침 일찍 가면 덜 덥고 한적해요.', mapQuery: 'Ho Quoc Pagoda Phu Quoc' }
+          ],
+          themes: {
+            KIDS: [
+              { title: '빈펄 사파리', route: '사파리 버스 투어 → 기린 먹이주기 → 그랜드월드 수상택시', tip: '오전 일찍 가야 동물들이 활발해요.' },
+              { title: '빈원더스 종일', route: '놀이기구 → 아쿠아리움 → 워터파크 → 저녁 쇼', tip: '수영복·래시가드를 꼭 챙기세요.' },
+              { title: '혼똔섬 아쿠아토피아', route: '해상 케이블카 → 아쿠아토피아 워터파크 → 선셋타운 불꽃쇼', tip: '케이블카 왕복권에 워터파크가 포함돼요.' }
+            ],
+            RELAX: [
+              { title: '리조트 & 사오 비치', route: '리조트 조식·수영장 → 사오 비치 → 해변 마사지', tip: '한낮 햇볕이 강하니 오전·늦은 오후에 움직이세요.' },
+              { title: '안터이 호핑 투어', route: '안터이 항구 → 보트로 섬 사이 스노클링 → 선상 해산물 점심', tip: '배멀미가 있다면 출발 30분 전에 약을 드세요.' },
+              { title: '호국사 & 함닌 어촌', route: '호국사 → 함닌 어촌 해산물 점심 → 즈엉동 야시장', tip: '야시장에선 철판 아이스크림이 아이들 인기예요.' }
+            ]
+          }
+        }
+      };
+      var TAGS = {
+        'fuk-h1': ['♨️ 대욕장', '🚉 역 도보'], 'fuk-h2': ['🍳 주방·세탁기', '🚉 역 도보'], 'fuk-h3': ['👨‍👩‍👧 패밀리룸', '🚉 역 바로 앞', '🍽 조식'], 'fuk-h4': ['🛍 쇼핑몰 연결'], 'fuk-h5': ['🏊 수영장', '🏖 해변 앞', '♨️ 온천'], 'fuk-h6': ['🏊 수영장', '🛍 쇼핑몰 연결'],
+        'fuk-h7': ['🚉 역 바로 앞'], 'fuk-h8': ['🛍 쇼핑가 중심'], 'fuk-h9': ['🏊 수영장', '🌃 시티뷰'],
+        'osa-h1': ['🚉 역 도보', '✈️ 공항열차 앞'], 'osa-h2': ['👨‍👩‍👧 다인실', '🍳 주방'], 'osa-h3': ['👨‍👩‍👧 패밀리룸', '🛍 쇼핑가'], 'osa-h4': ['🚉 역 직결', '🛍 쇼핑'], 'osa-h5': ['🎢 USJ 바로 앞', '👨‍👩‍👧 테마룸'], 'osa-h6': ['🚉 역 직결', '🏊 수영장', '✈️ 공항열차 앞'],
+        'osa-h7': ['🚉 역 바로 앞', '🛍 백화점 인접'], 'osa-h8': ['🎢 USJ 바로 앞', '✈️ 공항 리무진'], 'osa-h9': ['🏊 수영장', '🌃 시티뷰'],
+        'tyo-h1': ['🎢 디즈니 셔틀', '👨‍👩‍👧 트리플룸'], 'tyo-h2': ['♨️ 대욕장'], 'tyo-h3': ['🚉 역 도보', '🦖 고질라'], 'tyo-h4': ['🚉 역 직결', '🛍 쇼핑몰', '🎢 디즈니 셔틀'], 'tyo-h5': ['🎢 디즈니 공식', '🏊 수영장', '👨‍👩‍👧 키즈룸'], 'tyo-h6': ['🏊 수영장', '✈️ 공항 리무진'],
+        'tyo-h7': ['🍳 주방', '👨‍👩‍👧 다인실'], 'tyo-h8': ['🎢 디즈니 파트너', '👨‍👩‍👧 다인실'], 'tyo-h9': ['🎢 디즈니 직영', '👨‍👩‍👧 캐릭터룸'],
+        'dad-h1': ['🏊 루프탑 풀', '🏖 해변 앞'], 'dad-h2': ['👨‍👩‍👧 2베드룸', '🏖 해변 앞'], 'dad-h3': ['👨‍👩‍👧 스위트', '🏊 수영장', '🏖 해변'], 'dad-h4': ['🏊 수영장', '🧸 키즈클럽', '🛍 쇼핑몰'], 'dad-h5': ['🏊 워터슬라이드', '🧸 키즈클럽', '🏖 해변'], 'dad-h6': ['🏊 라군 풀', '🏖 전용 해변'],
+        'dad-h7': ['🏊 루프탑 풀', '🏖 해변 앞'], 'dad-h8': ['🏊 수영장', '🌃 강변 야경'], 'dad-h9': ['🏊 개인 풀빌라', '🏖 해변'],
+        'han-h1': ['🚶 구시가지 중심'], 'han-h2': ['🌃 루프탑'], 'han-h3': ['🏊 수영장', '🛍 롯데마트'], 'han-h4': ['🍳 주방·세탁기', '👨‍👩‍👧 2~3베드룸'], 'han-h5': ['🏊 수영장', '🌿 호수 위'], 'han-h6': ['🏊 수영장', '🍽 조식'],
+        'han-h7': ['🏊 루프탑 풀', '🚶 구시가지'], 'han-h8': ['🚶 호수 도보'], 'han-h9': ['🏊 실내 수영장', '✈️ 공항 가까움'],
+        'pqc-h1': ['🎢 테마파크 셔틀', '🏊 수영장'], 'pqc-h2': ['🏊 인피니티 풀', '🌙 야시장 도보'], 'pqc-h3': ['👨‍👩‍👧 패밀리룸', '🧸 키즈풀', '🏖 해변'], 'pqc-h4': ['🧸 키즈클럽', '🏖 해변'], 'pqc-h5': ['🏊 개인 풀빌라', '🎢 테마파크 인접'], 'pqc-h6': ['🏊 수영장 4곳', '🧸 워터슬라이드'],
+        'pqc-h7': ['🏊 수영장', '🌿 정글 뷰'], 'pqc-h8': ['🏊 라군 풀', '🧸 키즈클럽', '🎢 테마파크 인접'], 'pqc-h9': ['🏊 수영장', '🏖 해변', '📸 디자인']
+      };
+      var TIER_ORDER = { budget: 0, standard: 1, luxury: 2 };
+      Object.keys(CITIES).forEach(function (cid) {
+        var c = CITIES[cid], m = MORE[cid] || {};
+        c.flights = c.flights.concat(m.flights || []);
+        c.flights.forEach(function (f) { f.slot = slotOf(f.depTime); f.retSlot = slotOf(f.retDep); });
+        c.hotels = c.hotels.concat(m.hotels || []);
+        c.hotels.forEach(function (h, i) { h._ord = i; });
+        c.hotels.sort(function (a, b) { return (TIER_ORDER[a.tier] - TIER_ORDER[b.tier]) || (a._ord - b._ord); });
+        c.hotels.forEach(function (h) { h.tags = TAGS[h.id] || []; });
+        c.foods = c.foods.concat(m.foods || []);
+        c.spots = c.spots.concat(m.spots || []);
+        c.themes = { BEST: c.courses.map(function (x) { return { title: x.title, route: x.route, tip: x.tip }; }) };
+        if (m.themes) { c.themes.KIDS = m.themes.KIDS; c.themes.RELAX = m.themes.RELAX; }
+      });
+    })();
+
     function getDefaultDepDate() {
       var d = new Date();
       d.setDate(d.getDate() + 45);
@@ -1738,6 +1998,9 @@
       splitMode: 'ACTUAL',
       countryFilter: 'ALL',
       guideTab: 'ALL',
+      hotelFilter: 'ALL',
+      hotelSort: 'RECOMMEND',
+      courseTheme: 'BEST',
       selectedCityId: 'fukuoka',
       depDate: getDefaultDepDate(),
       nights: 3,
@@ -2158,6 +2421,57 @@
         '✅ 현재 선택된 도시: ' + cur.flag + ' ' + cur.name + ' (다른 도시를 누르면 해당 도시 기준으로 변경됩니다)';
     }
 
+    function hourOf(t) { return parseInt(String(t).slice(0, 2), 10); }
+    function familyScore(f) {
+      var dh = hourOf(f.depTime), ah = hourOf(f.arrTime), rh = hourOf(f.retDep), rah = hourOf(f.retArr), sc = 0;
+      if (dh >= 7 && dh < 12) sc += 2; else if (dh >= 12 && dh < 16) sc += 1;
+      if (rh >= 10 && rh < 19) sc += 2; else if (rh >= 19 && rh < 23) sc += 1;
+      if (ah < 5 || rah < 6 || rh < 5) sc -= 3;
+      if (f.type.indexOf('위탁별도') >= 0) sc -= 1;
+      return sc;
+    }
+    function flightBadges(f, cheapest) {
+      var b = [];
+      if (f.adultPrice === cheapest) b.push('<span class="fb cheap">💰 이 도시 최저가</span>');
+      if (familyScore(f) >= 4) b.push('<span class="fb kid">👨‍👩‍👧 아이 동반 추천 시간대</span>');
+      if (hourOf(f.arrTime) < 5 || hourOf(f.retArr) < 6 || hourOf(f.retDep) < 5) b.push('<span class="fb warn">🌙 새벽 비행 주의</span>');
+      if (f.type.indexOf('위탁별도') >= 0) b.push('<span class="fb bag">🧳 위탁수하물 별도 구매</span>');
+      return b.length ? '<div class="fc-badges">' + b.join('') + '</div>' : '';
+    }
+    function selectedFlightOf(city) {
+      for (var i = 0; i < city.flights.length; i++) if (city.flights[i].id === state.selectedFlightId) return city.flights[i];
+      return city.flights[0];
+    }
+    function dateLabel(dateStr) {
+      var p = dateStr.split('-'), d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      return (d.getMonth() + 1) + '/' + d.getDate() + ' (' + '일월화수목금토'.charAt(d.getDay()) + ')';
+    }
+    var THEME_LABELS = { BEST: '⭐ 대표 코스', KIDS: '👧 아이 신나는 코스', RELAX: '🧓 부모님 힐링 코스' };
+    function buildItinerary(city) {
+      var fl = selectedFlightOf(city), days = state.nights + 1;
+      var order = [state.courseTheme].concat(['BEST', 'KIDS', 'RELAX'].filter(function (k) { return k !== state.courseTheme; }));
+      var pool = [], seen = {};
+      order.forEach(function (k) { (city.themes[k] || []).forEach(function (x) { var key = x.title.split(/[ &·]/)[0]; if (!seen[key]) { seen[key] = 1; pool.push(x); } }); });
+      var ah = hourOf(fl.arrTime), rh = hourOf(fl.retDep), late = ah >= 17 || ah < 5, out = [], pi = 0;
+      for (var d = 0; d < days; d++) {
+        var item, fly = false;
+        if (d === 0 && late) {
+          fly = true;
+          item = { title: '도착 · 체크인', route: '인천 ' + fl.depTime + ' 출발 → ' + city.name + ' ' + fl.arrTime + ' 도착 → 숙소 체크인 → 근처에서 가벼운 저녁', tip: ah < 5 ? '새벽 도착이라 전날 밤부터 숙소를 잡아야 도착하자마자 쉴 수 있어요.' : '첫날은 무리하지 말고 숙소 근처에서 쉬어요.' };
+        } else if (d === days - 1 && days > 1) {
+          fly = true;
+          if (rh < 5) item = { title: '새벽 비행 귀국', route: '전날 저녁 일정 → 숙소에서 짐 챙기기 → 공항 이동 → ' + fl.retDep + ' 출발 → 인천 ' + fl.retArr + ' 도착', tip: '새벽 비행은 전날 밤에 공항으로 가요. 레이트 체크아웃이나 샤워 가능한 라운지를 알아두세요.' };
+          else if (rh < 13) item = { title: '체크아웃 · 귀국', route: '조식 → 체크아웃 → 공항 이동 → ' + fl.retDep + ' 출발 → 인천 ' + fl.retArr + ' 도착', tip: '오전 비행이라 마지막 날은 이동만 하는 날이에요.' };
+          else item = { title: '가벼운 쇼핑 후 귀국', route: '체크아웃 · 짐 맡기기 → 숙소 근처 쇼핑·점심 → 공항 이동 → ' + fl.retDep + ' 출발 → 인천 ' + fl.retArr + ' 도착', tip: '국제선은 출발 3시간 전에 공항으로 출발하세요.' };
+        } else {
+          var base = pool[pi++] || { title: '자유 일정 · 숙소 휴식', route: '늦잠 → 수영장·근처 산책 → 가족별 자유 시간', tip: '긴 일정 중 하루는 쉬어가야 아이들 컨디션이 유지돼요.' };
+          item = { title: base.title, route: (d === 0 ? '✈️ ' + fl.arrTime + ' 도착 · 짐 맡기고 → ' : '') + base.route, tip: base.tip };
+        }
+        out.push({ day: (d + 1) + '일차 · ' + dateLabel(addDays(state.depDate, d)), fly: fly, title: item.title, route: item.route, tip: item.tip });
+      }
+      return { list: out, flight: fl };
+    }
+
     function renderFlights(calc) {
       var city = CITIES[state.selectedCityId];
       document.getElementById('step3CityTitle').textContent = city.flag + ' ' + city.name;
@@ -2185,12 +2499,14 @@
         if (state.sortBy === 'TIME_ASC') return a.depTime.localeCompare(b.depTime);
         if (state.sortBy === 'PRICE_ASC') return a.adultPrice - b.adultPrice;
         if (state.sortBy === 'RET_TIME_ASC') return a.retDep.localeCompare(b.retDep);
+        if (state.sortBy === 'FAMILY') return (familyScore(b) - familyScore(a)) || (a.adultPrice - b.adultPrice);
         return 0;
       });
 
       document.getElementById('flightCountLabel').textContent =
         '조회된 항공편 ' + list.length + '건 (인천 ↔ ' + city.name + ' 직항 왕복 · ' +
-        (state.sortBy === 'TIME_ASC' ? '출국 시간순' : (state.sortBy === 'PRICE_ASC' ? '비용 낮은순' : '귀국 시간순')) + ')';
+        ({ TIME_ASC: '출국 시간순', PRICE_ASC: '비용 낮은순', RET_TIME_ASC: '귀국 시간순', FAMILY: '가족 추천순' }[state.sortBy] || '') + ')';
+      var cheapest = Math.min.apply(null, city.flights.map(function (x) { return x.adultPrice; }));
 
       if (list.length > 0) {
         var found = false;
@@ -2235,6 +2551,7 @@
               '<span class="' + carrierBadgeCls + '">' + f.carrierType + '</span>' +
               '<span class="flight-badge">' + f.type + '</span>' +
             '</div>' +
+            flightBadges(f, cheapest) +
             '<div class="fc-legs">' +
               '<div class="leg-row">' +
                 '<span class="leg-tag leg-dep">출국</span>' +
@@ -2273,8 +2590,16 @@
       document.getElementById('spotBlock').style.display = (state.guideTab === 'ALL' || state.guideTab === 'SPOT') ? 'block' : 'none';
       document.getElementById('courseBlock').style.display = (state.guideTab === 'ALL' || state.guideTab === 'COURSE') ? 'block' : 'none';
 
+      var hChips = [['ALL', '전체'], ['budget', '💸 가성비'], ['standard', '🏨 4성급'], ['luxury', '👑 5성급']].map(function (x) {
+        return '<button type="button" data-action="hotel-filter" data-tier="' + x[0] + '" class="chip-btn' + (state.hotelFilter === x[0] ? ' active' : '') + '">' + x[1] + '</button>';
+      }).join('') + '<button type="button" data-action="hotel-sort" class="chip-btn cost' + (state.hotelSort === 'PRICE' ? ' active' : '') + '">' + (state.hotelSort === 'PRICE' ? '✓ 1박 요금 낮은순' : '1박 요금 낮은순') + '</button>';
+      document.getElementById('hotelChips').innerHTML = hChips;
+      var hIdxs = [];
+      for (var hi = 0; hi < city.hotels.length; hi++) if (state.hotelFilter === 'ALL' || city.hotels[hi].tier === state.hotelFilter) hIdxs.push(hi);
+      if (state.hotelSort === 'PRICE') hIdxs.sort(function (a, b) { return city.hotels[a].rate - city.hotels[b].rate; });
       var hHtml = '';
-      for (var h = 0; h < city.hotels.length; h++) {
+      for (var hk = 0; hk < hIdxs.length; hk++) {
+        var h = hIdxs[hk];
         var ht = city.hotels[h];
         var isSel = (ht.name === state.selectedHotelName && state.realHotelTotal === null);
         var tierCls = ht.tier === 'budget' ? 'tier-budget' : (ht.tier === 'standard' ? 'tier-standard' : 'tier-luxury');
@@ -2288,6 +2613,7 @@
             '<div class="hotel-name">' + ht.name + '</div>' +
             '<div class="hotel-area">📍 ' + ht.area + '</div>' +
             '<div class="hotel-features">' + ht.features + '</div>' +
+            (ht.tags && ht.tags.length ? '<div class="hotel-tags">' + ht.tags.map(function (t) { return '<span class="htag">' + t + '</span>'; }).join('') + '</div>' : '') +
           '</div>' +
           '<div>' +
             '<div class="hotel-price-row">' +
@@ -2354,10 +2680,15 @@
       }
       document.getElementById('spotGrid').innerHTML = sHtml;
 
+      document.getElementById('courseChips').innerHTML = ['BEST', 'KIDS', 'RELAX'].filter(function (k) { return city.themes[k]; }).map(function (k) {
+        return '<button type="button" data-action="course-theme" data-theme="' + k + '" class="chip-btn' + (state.courseTheme === k ? ' active' : '') + '">' + THEME_LABELS[k] + '</button>';
+      }).join('');
+      var itin = buildItinerary(city);
+      document.getElementById('itinNote').textContent = '✈️ ' + itin.flight.airline + ' 기준 (' + city.name + ' ' + itin.flight.arrTime + ' 도착 / ' + itin.flight.retDep + ' 출발) · ' + state.nights + '박 ' + (state.nights + 1) + '일 일정이에요. 3단계에서 항공편이나 1단계에서 기간을 바꾸면 일정이 다시 짜여요.';
       var cHtml = '';
-      for (var i = 0; i < city.courses.length; i++) {
-        var crs = city.courses[i];
-        cHtml += '<div class="course-card">' +
+      for (var i = 0; i < itin.list.length; i++) {
+        var crs = itin.list[i];
+        cHtml += '<div class="course-card' + (crs.fly ? ' fly' : '') + '">' +
           '<div class="course-day">' + crs.day + '</div>' +
           '<div class="course-title">' + crs.title + '</div>' +
           '<div class="course-route">' + crs.route + '</div>' +
@@ -2685,6 +3016,18 @@
         target.classList.add('active');
         renderGuide(calculateAll());
       }
+      else if (action === 'hotel-filter') {
+        state.hotelFilter = target.getAttribute('data-tier');
+        renderGuide(calculateAll());
+      }
+      else if (action === 'hotel-sort') {
+        state.hotelSort = state.hotelSort === 'PRICE' ? 'RECOMMEND' : 'PRICE';
+        renderGuide(calculateAll());
+      }
+      else if (action === 'course-theme') {
+        state.courseTheme = target.getAttribute('data-theme');
+        renderGuide(calculateAll());
+      }
       else if (action === 'apply-hotel-card') {
         var hIdx = parseInt(target.getAttribute('data-hidx'), 10);
         var ht = CITIES[state.selectedCityId].hotels[hIdx];
@@ -2857,7 +3200,7 @@
   <button type="button" class="bgm-btn" id="bgmBtn" aria-label="배경음악 켜기/끄기">🎵 음악 켜기</button>
   <script>
   (function () {
-    var ctx = null, master, noiseBuf, timer = null, stepN = 0, nextT = 0, on = false;
+    var KEY = "trip_bgm", ctx = null, master, noiseBuf, timer = null, stepN = 0, nextT = 0, on = false;
     var btn = document.getElementById("bgmBtn");
     var BPM = 112, CHORDS = [[60,65,69,72],[60,64,67,72],[62,65,69,74],[58,62,65,70]], BASS = [41,36,38,34];
     var MEL = [[[0,77],[2,76],[4,74],[6,72],[8,74],[12,72]], [[0,72],[4,74],[6,76],[8,79],[12,76]], [[0,77],[2,76],[4,74],[8,72],[10,74]], [[0,70],[4,72],[6,74],[8,77],[12,74]]];
@@ -2915,16 +3258,13 @@
       on = true; stepN = 0; nextT = ctx.currentTime + 0.08; timer = setInterval(tick, 40); render();
     }
     function stop() { on = false; clearInterval(timer); timer = null; render(); }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); if (on) { stop(); if (ctx) ctx.suspend(); } else { start(); } });
-    // 접속하면 항상 음악 켜짐 상태로 시작. 브라우저가 소리 자동재생을 막으면 화면을 처음 누르는 순간 재생돼요.
-    start();
-    var EVTS = ["pointerdown", "touchstart", "keydown"];
-    var unlock = function (e) {
-      if (e.target && e.target.closest && e.target.closest("#bgmBtn")) return;
-      EVTS.forEach(function (n) { document.removeEventListener(n, unlock, true); });
-      if (on && ctx) ctx.resume();
-    };
-    EVTS.forEach(function (n) { document.addEventListener(n, unlock, true); });
+    function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); if (on) { stop(); save("0"); } else { start(); save("1"); } });
+    var want = false; try { want = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    if (want) {
+      var first = function () { document.removeEventListener("pointerdown", first, true); if (!on) start(); };
+      document.addEventListener("pointerdown", first, true);
+    }
     document.addEventListener("visibilitychange", function () { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
     render();
   })();

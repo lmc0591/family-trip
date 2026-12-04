@@ -959,6 +959,7 @@
     .fb.warn { background: #fee2e2; color: #991b1b; }
     .fb.bag { background: #e0e7ff; color: #3730a3; }
     .hotel-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .live-note { margin: 6px 0 2px; padding: 8px 10px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 12px; line-height: 1.5; }
     .htag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #f0f9ff; color: #0c4a6e; border: 1px solid #bae6fd; }
     .guide-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
     .course-card.fly { background: #fffbeb; border: 1px dashed #fcd34d; }
@@ -1181,9 +1182,9 @@
           <div class="sf-group">
             <span class="sf-label" style="min-width:auto; color:#475569;">성인 1인 비용:</span>
             <button type="button" data-action="filter-price-cap" data-cap="0" class="chip-btn cost active">전체</button>
-            <button type="button" data-action="filter-price-cap" data-cap="250000" class="chip-btn cost">25만 원 이하</button>
-            <button type="button" data-action="filter-price-cap" data-cap="350000" class="chip-btn cost">35만 원 이하</button>
             <button type="button" data-action="filter-price-cap" data-cap="450000" class="chip-btn cost">45만 원 이하</button>
+            <button type="button" data-action="filter-price-cap" data-cap="550000" class="chip-btn cost">55만 원 이하</button>
+            <button type="button" data-action="filter-price-cap" data-cap="700000" class="chip-btn cost">70만 원 이하</button>
           </div>
         </div>
       </div>
@@ -1191,6 +1192,7 @@
       <!-- 조회 결과 요약 바 & 요금 표기 전환 -->
       <div class="result-bar">
         <div style="font-weight:800; color:#334155;" id="flightCountLabel">조회된 항공편 6건 (인천 ↔ 후쿠오카 직항 왕복)</div>
+        <div id="flightLiveNote" class="live-note"></div>
         <div style="display:flex; gap:6px; align-items:center;">
           <div class="tab-group">
             <button type="button" data-action="price-mode" data-mode="PER_PAX" class="tab-btn active">1인 왕복 요금</button>
@@ -1229,7 +1231,8 @@
       <div class="help-callout">
         <div class="help-callout-title">📐 항공권 요금 산출 기준 안내</div>
         <ul>
-          <li><strong>표시된 항공편·시간·요금은 비교용 예상 시세</strong>예요. 실제 운항 여부와 요금은 위 예매 사이트에서 꼭 확인하세요.</li>
+          <li><strong>항공편·요금은 구글 항공권에서 2026년 12월 5일에 조회한 실제 값</strong>이에요 (2027년 2월 7일 출발 · 2/9 또는 2/10 귀국, 성인 1인 직항 왕복, 세금 포함). 요금은 매일 바뀌니 예매 전 꼭 다시 확인하세요.</li>
+          <li>설 연휴 기간이라 <strong>2/9 귀국편은 일부 항공사 가격이 표시되지 않아(매진 가능성)</strong> 2박 선택 시 목록에서 빠져요.</li>
           <li><strong>대형항공사(FSC):</strong> 성인 100% / 아동(만 24개월~11세) <strong>75%</strong> / 유아(만 24개월 미만) <strong>10%</strong> 적용</li>
           <li><strong>저비용항공사(LCC):</strong> 특가 운임 기준 성인 100% / 아동 <strong>90%</strong> / 유아 <strong>10%</strong> 적용</li>
         </ul>
@@ -1964,9 +1967,131 @@
       });
     })();
 
+
+    /* ===== 실제 시세 반영 (구글 항공권·구글 호텔, 2026-12-05 조회) =====
+       기준: 2027-02-07(일) 출발, 2/9(화) 귀국 = 2박 / 2/10(수) 귀국 = 3박, 인천 출발 직항, 성인 1인 왕복
+       숙소: 2027-02-07 ~ 02-10, 성인 2인 1실 최저 1박 요금(세금 포함) */
+    var LIVE_INFO = { checked: '2026-12-05', dep: '2027-02-07', ret2: '2027-02-09', ret3: '2027-02-10' };
+    (function () {
+      var L15 = '수하물 포함 여부 운임별 확인', L0 = '기내수하물 기본 (위탁별도)', F23 = '기내식 · 수하물 23kg';
+      // [항공사, FSC/LCC, 조건, 출국, 도착(현지), 귀국출발(현지), 인천도착, 3박 왕복가, 2박 왕복가(null=가격 없음), 2박 귀국출발, 2박 인천도착]
+      var LF = {
+        fukuoka: [
+          ['제주항공', 'LCC', L15, '16:20', '17:55', '13:00', '14:30', 424027, null],
+          ['에어서울', 'LCC', L15, '14:25', '15:55', '10:30', '12:05', 427427, null],
+          ['에어부산', 'LCC', L15, '11:10', '12:50', '13:50', '15:30', 487600, 585500],
+          ['에어부산', 'LCC', L15, '07:25', '08:55', '10:00', '11:45', 497600, 595500],
+          ['진에어', 'LCC', L15, '17:25', '18:50', '14:40', '16:10', 502227, null],
+          ['트리니티항공(구 티웨이)', 'LCC', L15, '10:10', '11:35', '17:20', '18:50', 511527, null],
+          ['이스타항공', 'LCC', L15, '12:40', '14:00', '15:20', '16:30', 514385, 675000, '20:35', '22:00'],
+          ['대한항공', 'FSC', F23, '13:10', '14:40', '15:50', '17:20', 541027, null],
+          ['대한항공', 'FSC', F23, '07:45', '09:15', '13:45', '15:10', 544127, null]
+        ],
+        osaka: [
+          ['피치항공', 'LCC', L0, '15:05', '16:50', '11:45', '13:50', 466640, 599321],
+          ['이스타항공', 'LCC', L15, '15:05', '17:00', '11:50', '13:50', 450584, null],
+          ['진에어', 'LCC', L15, '20:40', '22:25', '10:50', '13:05', 447040, 579996],
+          ['에어부산', 'LCC', L15, '09:05', '11:00', '15:40', '18:05', 497640, 630321, '12:00', '14:10'],
+          ['대한항공', 'FSC', F23, '15:10', '17:00', '10:30', '12:35', 489540, 587700],
+          ['에어서울', 'LCC', L15, '07:15', '09:05', '10:00', '11:55', 501240, 633921],
+          ['대한항공', 'FSC', F23, '07:20', '09:15', '14:00', '16:15', 507540, 602700, '10:30', '12:35'],
+          ['진에어', 'LCC', L15, '12:00', '13:50', '14:50', '16:50', 508700, 645996, '10:50', '13:05'],
+          ['트리니티항공(구 티웨이)', 'LCC', L15, '07:55', '09:55', '11:15', '13:25', 539240, 672196],
+          ['제주항공', 'LCC', L15, '07:00', '08:50', '09:50', '11:55', 566540, 699221, '13:05', '15:15']
+        ],
+        tokyo: [
+          ['ZIPAIR', 'LCC', L0, '13:05', '15:30', '10:55', '13:35', 386000, 439000],
+          ['에어프레미아', 'LCC', '넓은 좌석 · 수하물 운임별 확인', '08:45', '11:20', '12:30', '15:20', 420000, 473000],
+          ['제주항공', 'LCC', L15, '07:15', '09:40', '10:40', '13:30', 421000, 475000],
+          ['진에어', 'LCC', L15, '07:30', '09:55', '10:55', '13:30', 450000, 503000, '13:00', '15:40'],
+          ['피치항공', 'LCC', L0, '12:40', '15:15', '08:30', '11:50', 450000, 503000],
+          ['대한항공', 'FSC', F23, '09:00', '11:20', '13:20', '15:55', 499000, 553000, '08:30', '11:00'],
+          ['대한항공', 'FSC', F23, '15:35', '17:55', '08:30', '11:00', 499000, 553000],
+          ['에어부산', 'LCC', L15, '07:35', '10:15', '11:10', '14:00', 506000, 559000],
+          ['이스타항공', 'LCC', L15, '07:15', '10:10', '11:00', '13:30', 508000, 663000],
+          ['일본항공', 'FSC', F23, '09:55', '12:25', '14:00', '16:40', 509000, 563000, '09:40', '12:25'],
+          ['트리니티항공(구 티웨이)', 'LCC', L15, '08:35', '10:55', '11:55', '14:55', 614000, 668000]
+        ],
+        danang: [
+          ['트리니티항공(구 티웨이)', 'LCC', L15, '19:00', '22:20', '11:55', '18:25', 568000, 748000],
+          ['제주항공', 'LCC', L15, '21:20', '00:30', '14:15', '20:40', 574000, 812000, '01:30', '07:55'],
+          ['에어서울', 'LCC', L15, '20:55', '23:40', '00:40', '07:15', 582000, 806000],
+          ['이스타항공', 'LCC', L15, '20:55', '00:20', '01:20', '08:05', 629000, null],
+          ['진에어', 'LCC', L15, '17:30', '20:45', '21:45', '04:25', 641000, 866000],
+          ['선푸꾸옥항공', 'LCC', L15, '07:00', '10:10', '23:15', '05:30', 685000, null],
+          ['비엣젯항공', 'LCC', L0, '07:00', '10:05', '16:20', '22:40', 796000, 954000],
+          ['대한항공', 'FSC', F23, '11:10', '14:15', '15:45', '22:05', 869000, 1034000],
+          ['베트남항공', 'FSC', F23, '10:10', '13:15', '16:15', '22:35', 1011000, 1176000]
+        ],
+        hanoi: [
+          ['제주항공', 'LCC', L15, '21:20', '00:40', '01:40', '08:05', 547000, 547000],
+          ['베트남항공', 'FSC', F23, '10:35', '13:25', '10:35', '16:30', 600000, 600000],
+          ['베트남항공', 'FSC', F23, '18:05', '20:55', '23:35', '05:30', 600000, 600000],
+          ['비엣젯항공', 'LCC', L0, '06:25', '09:30', '22:50', '05:25', 619000, 619000],
+          ['비엣젯항공', 'LCC', L0, '11:05', '14:10', '01:45', '07:55', 619000, 619000],
+          ['대한항공', 'FSC', F23, '08:00', '11:10', '13:30', '19:35', 780000, 780000, '12:20', '18:25'],
+          ['대한항공', 'FSC', F23, '18:45', '21:45', '23:50', '05:45', 873000, 873000, '23:05', '04:55']
+        ],
+        phuquoc: [
+          ['제주항공', 'LCC', L15, '18:00', '22:15', '23:15', '06:35', 530000, 630000],
+          ['트리니티항공(구 티웨이)', 'LCC', L15, '19:00', '23:05', '00:05', '07:20', 555000, 975000],
+          ['진에어', 'LCC', L15, '17:05', '21:00', '22:10', '05:20', 657000, 843000],
+          ['비엣젯항공', 'LCC', L0, '05:00', '08:50', '18:05', '01:20', 685000, 1022000],
+          ['이스타항공', 'LCC', L15, '17:20', '21:20', '22:20', '05:30', 695000, 956000],
+          ['선푸꾸옥항공', 'LCC', L15, '12:25', '16:25', '17:00', '00:15', 844000, 1014000],
+          ['대한항공', 'FSC', F23, '18:25', '22:25', '23:45', '06:50', 926000, 1485000]
+        ]
+      };
+      var TZ = { danang: 120, hanoi: 120, phuquoc: 120 };
+      var PFX = { fukuoka: 'fuk', osaka: 'osa', tokyo: 'tyo', danang: 'dad', hanoi: 'han', phuquoc: 'pqc' };
+      function mins(t) { return parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3, 5), 10); }
+      function dur(a, b, adj) { return ((mins(b) - mins(a) + adj) % 1440 + 1440) % 1440; }
+      function slot(t) { var h = parseInt(t.slice(0, 2), 10); return h >= 6 && h < 12 ? 'MORNING' : (h >= 12 && h < 18 ? 'AFTERNOON' : 'EVENING'); }
+      function two() { return typeof state !== 'undefined' && state.nights <= 2; }
+      Object.keys(LF).forEach(function (cid) {
+        var tz = TZ[cid] || 0;
+        CITIES[cid].flights = LF[cid].map(function (r, i) {
+          var fl = { id: PFX[cid] + '-' + (i + 1), airline: r[0], carrierType: r[1], type: r[2], depTime: r[3], arrTime: r[4],
+            durationMin: dur(r[3], r[4], tz), p3: r[7], p2: r[8], live: true };
+          var r3 = [r[5], r[6]], r2 = r[9] ? [r[9], r[10]] : r3;
+          Object.defineProperty(fl, 'na2', { get: function () { return !fl.p2; } });
+          Object.defineProperty(fl, 'adultPrice', { get: function () { return two() ? (fl.p2 || fl.p3) : fl.p3; } });
+          Object.defineProperty(fl, 'retDep', { get: function () { return (two() ? r2 : r3)[0]; } });
+          Object.defineProperty(fl, 'retArr', { get: function () { return (two() ? r2 : r3)[1]; } });
+          Object.defineProperty(fl, 'retDurationMin', { get: function () { var x = two() ? r2 : r3; return dur(x[0], x[1], -tz); } });
+          Object.defineProperty(fl, 'slot', { get: function () { return slot(fl.depTime); } });
+          Object.defineProperty(fl, 'retSlot', { get: function () { return slot(fl.retDep); } });
+          return fl;
+        });
+      });
+      // 숙소: 실제 조회된 1박 요금 (null = 구글에서 요금 확인 불가 → 기존 예상가 유지)
+      var HR = {
+        'fuk-h1': 216911, 'fuk-h2': 161834, 'fuk-h3': 232177, 'fuk-h4': 123892, 'fuk-h5': 222368, 'fuk-h6': 389872, 'fuk-h7': 148397, 'fuk-h8': 189227, 'fuk-h9': 1800802,
+        'osa-h1': 97077, 'osa-h2': null, 'osa-h3': 215193, 'osa-h4': 159452, 'osa-h5': 154241, 'osa-h6': 362448, 'osa-h7': 104650, 'osa-h8': null, 'osa-h9': 856121,
+        'tyo-h1': 72008, 'tyo-h2': 212731, 'tyo-h3': 209130, 'tyo-h4': 200592, 'tyo-h5': 242288, 'tyo-h6': 318053, 'tyo-h7': 408596, 'tyo-h8': null, 'tyo-h9': 585162,
+        'dad-h1': 177304, 'dad-h2': null, 'dad-h3': 129115, 'dad-h4': null, 'dad-h5': 364230, 'dad-h6': 177983, 'dad-h7': null, 'dad-h8': 139882, 'dad-h9': null,
+        'han-h1': 125632, 'han-h2': 122740, 'han-h3': 167610, 'han-h4': 207392, 'han-h5': 199720, 'han-h6': 426591, 'han-h7': 225067, 'han-h8': 254773, 'han-h9': 253596,
+        'pqc-h1': 198677, 'pqc-h2': 295147, 'pqc-h3': 349739, 'pqc-h4': 493406, 'pqc-h5': 1112021, 'pqc-h6': 838770, 'pqc-h7': 305867, 'pqc-h8': 474688, 'pqc-h9': null
+      };
+      Object.keys(CITIES).forEach(function (cid) {
+        var c = CITIES[cid], mn = {};
+        c.hotels.forEach(function (h) {
+          var v = HR[h.id];
+          h.tags = (h.tags || []).slice();
+          if (v) { h.rate = Math.round(v / 1000) * 1000; h.live = true; h.tags.unshift('📅 2/7~10 실제 요금'); }
+          else { h.live = false; h.tags.unshift('❔ 요금 조회 불가 · 예상가'); }
+          if (h.live && (!mn[h.tier] || h.rate < mn[h.tier])) mn[h.tier] = h.rate;
+        });
+        // 같은 등급 안에서는 실제 요금이 낮은 순 (조회 불가 숙소는 뒤로)
+        var TO = { budget: 0, standard: 1, luxury: 2 };
+        c.hotels.sort(function (x, y) { return (TO[x.tier] - TO[y.tier]) || ((x.live ? x.rate : 1e9) - (y.live ? y.rate : 1e9)); });
+        Object.keys(mn).forEach(function (t) { c.hotelRates[t] = mn[t]; });
+      });
+    })();
+
     function getDefaultDepDate() {
-      var d = new Date();
-      d.setDate(d.getDate() + 45);
+      var d = new Date(2027, 1, 7);
+      if (d < new Date()) { d = new Date(); d.setDate(d.getDate() + 45); }
       var yyyy = d.getFullYear();
       var mm = String(d.getMonth() + 1).padStart(2, '0');
       var dd = String(d.getDate()).padStart(2, '0');
@@ -2013,8 +2138,8 @@
       priceDisplayMode: 'PER_PAX', // 일반 조회 화면처럼 1인 왕복 요금 기본 노출
       selectedFlightId: 'fuk-1',
       hotelTier: 'budget',
-      selectedHotelName: '도미 인 하카타 기온',
-      hotelPricePerNight: 135000,
+      selectedHotelName: getHotelByTier(CITIES.fukuoka, 'budget').name,
+      hotelPricePerNight: getHotelByTier(CITIES.fukuoka, 'budget').rate,
       foodPricePerDay: 50000,
       activityPricePerDay: 25000,
       extraPerPax: 40000,
@@ -2490,6 +2615,8 @@
       if (state.carrierFilter !== 'ALL') {
         list = list.filter(function(f) { return f.carrierType === state.carrierFilter; });
       }
+      // 2박(2/9 귀국)일 때 구글에 2/9 귀국 가격이 없던 항공편은 제외
+      if (state.nights <= 2) list = list.filter(function (f) { return !f.na2; });
       // 4. 성인 1인 비용 상한 필터
       if (state.priceCap > 0) {
         list = list.filter(function(f) { return f.adultPrice <= state.priceCap; });
@@ -2507,7 +2634,11 @@
       document.getElementById('flightCountLabel').textContent =
         '조회된 항공편 ' + list.length + '건 (인천 ↔ ' + city.name + ' 직항 왕복 · ' +
         ({ TIME_ASC: '출국 시간순', PRICE_ASC: '비용 낮은순', RET_TIME_ASC: '귀국 시간순', FAMILY: '가족 추천순' }[state.sortBy] || '') + ')';
-      var cheapest = Math.min.apply(null, city.flights.map(function (x) { return x.adultPrice; }));
+      var cheapest = Math.min.apply(null, city.flights.filter(function (x) { return !(state.nights <= 2 && x.na2); }).map(function (x) { return x.adultPrice; }));
+      var basisTxt = state.nights <= 2 ? '2/7~2/9 (2박)' : '2/7~2/10 (3박)';
+      var dateWarn = state.depDate !== LIVE_INFO.dep || (state.nights !== 2 && state.nights !== 3);
+      document.getElementById('flightLiveNote').innerHTML = '📅 <b>' + basisTxt + ' 구글 항공권 실제 조회가</b> (' + LIVE_INFO.checked.replace(/-/g, '.') + ' 기준, 성인 1인 직항 왕복)' +
+        (dateWarn ? '<br>⚠️ 선택한 날짜·박수는 조회 기준(2/7 출발 2박·3박)과 달라서 요금이 실제와 다를 수 있어요.' : '');
 
       if (list.length > 0) {
         var found = false;
@@ -2562,7 +2693,7 @@
               '<div class="leg-row">' +
                 '<span class="leg-tag leg-ret">귀국</span>' +
                 '<span class="leg-time">' + city.name + ' ' + f.retDep + ' → 인천 ' + f.retArr + '</span>' +
-                '<span class="leg-dur">직항 ' + formatDuration(f.durationMin) + '</span>' +
+                '<span class="leg-dur">직항 ' + formatDuration(f.retDurationMin || f.durationMin) + '</span>' +
               '</div>' +
             '</div>' +
           '</div>' +

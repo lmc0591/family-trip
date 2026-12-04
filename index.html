@@ -963,6 +963,30 @@
     .hero-sea .gull { position: absolute; left: 0; font-size: 13px; color: #1e1b4b; animation: heroGull 14s linear infinite; }
     @keyframes heroGull { 0% { transform: translate(-40px, 0); } 50% { transform: translate(50vw, -14px); } 100% { transform: translate(105vw, 4px); } }
 
+    /* 가족오락실 네온 간판 */
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+    .arc-sign { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; text-decoration: none; transform: rotate(4deg); transition: transform .15s; }
+    .arc-sign:hover, .arc-sign:active { transform: rotate(4deg) scale(1.06); }
+    .arc-sign .sign { font-weight: 900; font-size: 15px; color: #fdf2f8; padding: 5px 11px 4px; border: 2.5px solid #f9a8d4; border-radius: 10px; background: rgba(30,10,40,.55); text-shadow: 0 0 4px #fff, 0 0 10px #ec4899, 0 0 20px #ec4899; box-shadow: 0 0 10px #ec4899, inset 0 0 10px rgba(236,72,153,.6); animation: arcNeon 6s infinite; white-space: nowrap; text-align: center; line-height: 1.25; }
+    .arc-sign .sign small { display: block; font-size: 9.5px; color: #a5f3fc; text-shadow: 0 0 6px #22d3ee; }
+    .arc-sign .bulbs { display: flex; gap: 5px; margin-top: 4px; }
+    .arc-sign .bulbs i { width: 6px; height: 6px; border-radius: 50%; background: #fde047; box-shadow: 0 0 6px #fde047; animation: arcBulb 1s steps(1) infinite; }
+    .arc-sign .bulbs i:nth-child(even) { animation-delay: -.5s; }
+    @keyframes arcBulb { 50% { opacity: .2; } }
+    @keyframes arcNeon { 0%, 40%, 44%, 47%, 100% { opacity: 1; } 42%, 45% { opacity: .4; } }
+    @media (max-width: 400px) {
+      .hero-badge-graphic { padding: 7px 12px; gap: 7px; }
+      .hero-badge-icon { font-size: 22px; }
+      .hero-badge-main { font-size: 19px; }
+      .arc-sign .sign { font-size: 13px; padding: 4px 8px 3px; }
+      .arc-sign .sign small { font-size: 8.5px; }
+    }
+    @media (min-width: 760px) {
+      .hero-top { display: contents; }
+      .arc-sign { order: 5; margin-left: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .arc-sign .sign, .arc-sign .bulbs i { animation: none !important; } }
+
     /* 배경음악 버튼 */
     .bgm-btn { position: fixed; right: 14px; bottom: 14px; z-index: 45; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; background: #0f172a; color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
     .bgm-btn .eq { display: inline-flex; gap: 2px; align-items: end; height: 12px; }
@@ -985,12 +1009,20 @@
       <svg class="wave" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 20 Q50 0 100 20 T200 20 T300 20 T400 20 T500 20 T600 20 T700 20 T800 20 V40 H0Z" fill="#0e7490"/></svg>
     </div>
     <div class="hero-inner">
+      <div class="hero-top">
       <div class="hero-badge-graphic">
         <span class="hero-badge-icon">💰</span>
         <div>
           <div class="hero-badge-text-top">3가족 공동 목표</div>
           <div class="hero-badge-main">600만원 예산!!</div>
         </div>
+      </div>
+
+      <!-- 가족오락실 네온 간판 -->
+      <a class="arc-sign" href="https://lmc0591.github.io/MC_Arcade/" aria-label="가족오락실로 가기">
+        <span class="sign">🕹️ 가족오락실<small>OPEN · 2차는 여기!</small></span>
+        <span class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
       </div>
 
       <div class="hero-title-area">
@@ -2825,7 +2857,7 @@
   <button type="button" class="bgm-btn" id="bgmBtn" aria-label="배경음악 켜기/끄기">🎵 음악 켜기</button>
   <script>
   (function () {
-    var KEY = "trip_bgm", ctx = null, master, noiseBuf, timer = null, stepN = 0, nextT = 0, on = false;
+    var ctx = null, master, noiseBuf, timer = null, stepN = 0, nextT = 0, on = false;
     var btn = document.getElementById("bgmBtn");
     var BPM = 112, CHORDS = [[60,65,69,72],[60,64,67,72],[62,65,69,74],[58,62,65,70]], BASS = [41,36,38,34];
     var MEL = [[[0,77],[2,76],[4,74],[6,72],[8,74],[12,72]], [[0,72],[4,74],[6,76],[8,79],[12,76]], [[0,77],[2,76],[4,74],[8,72],[10,74]], [[0,70],[4,72],[6,74],[8,77],[12,74]]];
@@ -2883,13 +2915,16 @@
       on = true; stepN = 0; nextT = ctx.currentTime + 0.08; timer = setInterval(tick, 40); render();
     }
     function stop() { on = false; clearInterval(timer); timer = null; render(); }
-    function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); if (on) { stop(); save("0"); } else { start(); save("1"); } });
-    var want = false; try { want = localStorage.getItem(KEY) === "1"; } catch (e) {}
-    if (want) {
-      var first = function () { document.removeEventListener("pointerdown", first, true); if (!on) start(); };
-      document.addEventListener("pointerdown", first, true);
-    }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); if (on) { stop(); if (ctx) ctx.suspend(); } else { start(); } });
+    // 접속하면 항상 음악 켜짐 상태로 시작. 브라우저가 소리 자동재생을 막으면 화면을 처음 누르는 순간 재생돼요.
+    start();
+    var EVTS = ["pointerdown", "touchstart", "keydown"];
+    var unlock = function (e) {
+      if (e.target && e.target.closest && e.target.closest("#bgmBtn")) return;
+      EVTS.forEach(function (n) { document.removeEventListener(n, unlock, true); });
+      if (on && ctx) ctx.resume();
+    };
+    EVTS.forEach(function (n) { document.addEventListener(n, unlock, true); });
     document.addEventListener("visibilitychange", function () { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
     render();
   })();

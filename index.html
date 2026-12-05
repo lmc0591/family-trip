@@ -293,15 +293,23 @@
   window.addEventListener("scroll", function () { var y = scrollY, v = $("#vote").getBoundingClientRect().top; fab.classList.toggle("show", y > 700 && v > innerHeight * 0.6); }, { passive: true });
 
   /* ---------- 공유 ---------- */
-  $("#shareBtn").addEventListener("click", async function () {
-    var url = location.origin + location.pathname;
-    try {
-      var blob = await (await fetch("guam-schedule.png", { cache: "no-cache" })).blob();
-      var file = new File([blob], "괌-가족여행-일정.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "괌 가족여행 일정", text: "2027.03 괌 가족여행 일정이에요. 투표는 여기서! " + url }); return; }
-    } catch (e) { if (e && e.name === "AbortError") return; }
-    if (navigator.share) { try { await navigator.share({ title: "괌 가족여행 일정", text: "2027.03 괌 가족여행 일정 · 투표", url: url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-    $("#saveBtn").click(); toast("이미지를 저장했어요. 카톡에 사진으로 보내 주세요!");
+  var shareFile = null, shareUrl = location.origin + location.pathname;
+  fetch("guam-schedule.png").then(function (r) { return r.blob(); }).then(function (b) {
+    try { shareFile = new File([b], "guam-trip-schedule.png", { type: "image/png" }); } catch (e) {}
+  }).catch(function () {});
+  function fallbackSave() { $("#saveBtn").click(); toast("이미지를 저장했어요. 카톡에 사진으로 보내 주세요!"); }
+  $("#shareBtn").addEventListener("click", function () {
+    var text = "2027.03 괌 가족여행 일정이에요. 투표는 여기서! " + shareUrl;
+    // 클릭 직후 바로 share를 불러야 휴대폰 공유창이 열려요 (이미지는 미리 받아둠)
+    if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+      navigator.share({ files: [shareFile], text: text }).catch(function (e) { if (!e || e.name !== "AbortError") fallbackSave(); });
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: "괌 가족여행 일정", text: "2027.03 괌 가족여행 일정 · 투표", url: shareUrl }).catch(function (e) { if (!e || e.name !== "AbortError") fallbackSave(); });
+      return;
+    }
+    fallbackSave();
   });
 })();
 </script>
@@ -350,7 +358,7 @@ $("#submit").addEventListener("click", async () => {
     $("#done").textContent = pick === "yes" ? "찬성 고마워요! 🌴" : "의견 고마워요. 아래에 올라갔어요.";
     $("#done").classList.add("show"); if (pick === "no") $("#rs").value = "";
     render(nm);
-  } catch (e) { console.error(e); toast("저장하지 못했어요. 잠시 후 다시 해 주세요."); }
+  } catch (e) { console.error(e); toast("저장하지 못했어요. 잠시 후 다시 해 주세요." + (e && e.code ? " (" + e.code + ")" : "")); }
   btn.textContent = "투표하기"; upd();
 });
 
@@ -367,8 +375,8 @@ try {
   const { initializeApp } = await import(`${SDK}/firebase-app.js`);
   const { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } = await import(`${SDK}/firebase-firestore.js`);
   const db = getFirestore(initializeApp(firebaseConfig, "guam2027"));
-  const ref = doc(db, "familyTrip", "guam2027");
-  saveFn = (nm, v, r) => setDoc(ref, { votes: { [nm]: { v, r, at: serverTimestamp() } } }, { merge: true });
+  const ref = doc(db, "familyTrip", new URLSearchParams(location.search).get("doc") === "test" ? "guam2027test" : "guam2027");
+  saveFn = (nm, v, r) => setDoc(ref, { votes: { [nm]: { v, r, at: serverTimestamp() } }, last: nm }, { merge: true });
   onSnapshot(ref, (snap) => {
     votes = (snap.exists() && snap.data().votes) || {}; ready = true; $("#live").hidden = false; render(); upd();
   }, (e) => { console.error(e); $("#cmtList").innerHTML = '<div class="empty">투표 정보를 불러오지 못했어요. 새로고침해 주세요.</div>'; });

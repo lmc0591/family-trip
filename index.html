@@ -4,12 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<title>2027.03 괌 10명 가족여행</title>
-<meta property="og:title" content="2027.03 괌 10명 가족여행" />
-<meta property="og:description" content="3/12(금)~3/15(월) 2박 4일 · 대한항공 + 롯데 호텔 괌 · 일정 보고 찬성/반대 투표해 주세요!" />
+<title>2027.03 10명 가족여행 · 괌 vs 푸꾸옥</title>
+<meta property="og:title" content="2027.03 10명 가족여행 · 괌 vs 푸꾸옥" />
+<meta property="og:description" content="3/12(금)~3/15(월) 2박 4일 · 어디로 갈까요? 일정 보고 찬성/반대 투표해 주세요!" />
 <meta property="og:image" content="https://lmc0591.github.io/family-trip/guam-hero.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
+
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --bg:#eaf7f7; --card:#fff; --ink:#0f2a3a; --sub:#5b7180; --line:#e3eef0; --pri:#0f9488; --pri2:#0b6b8a; --acc:#f97360; --soft:#e6f7f5; --yes:#10b981; --no:#ef4444; }
@@ -199,85 +200,170 @@
   .live { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: var(--yes); }
   .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--yes); animation: twinkle 1.6s infinite; }
   .mine { font-size: 12.5px; color: var(--sub); margin-top: 8px; }
+
+  /* ---------- 목적지 선택 ---------- */
+  body.pq { --bg:#fff6ee; --pri:#ea580c; --soft:#fff1e6; --line:#f3e1d3; }
+  .pick { min-height: 100vh; padding: 26px 16px 40px; background: radial-gradient(120% 60% at 50% 0%, #c7f0f2 0%, #eaf7f7 55%, #fff6ee 100%); }
+  .pick .in { max-width: 720px; margin: 0 auto; }
+  .pick .pill { box-shadow: 0 4px 14px rgba(15,42,58,.08); }
+  .pick h1 { font-size: clamp(28px, 7.6vw, 40px); font-weight: 900; letter-spacing: -.03em; line-height: 1.2; margin: 14px 0 6px; }
+  .pick .lead { font-size: 14.5px; color: var(--sub); line-height: 1.6; }
+  .dest { display: grid; gap: 14px; margin-top: 20px; }
+  .dc { position: relative; display: block; width: 100%; text-align: left; border-radius: 24px; overflow: hidden; color: #fff; min-height: 210px; box-shadow: 0 14px 34px rgba(15,42,58,.18); transition: transform .2s; }
+  .dc:active { transform: scale(.98); }
+  .dc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dc.g img { object-position: 100% 50%; transform: scale(1.35); transform-origin: 100% 50%; }
+  .dc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.62) 100%); }
+  .dc .b { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 18px; z-index: 2; }
+  .dc .fl { font-size: 13px; font-weight: 800; opacity: .95; }
+  .dc h2 { font-size: 30px; font-weight: 900; letter-spacing: -.02em; margin: 2px 0 6px; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .dc .m { font-size: 13px; line-height: 1.5; opacity: .95; }
+  .dc .go { position: absolute; right: 14px; top: 14px; z-index: 2; background: #fff; color: #0f2a3a; font-weight: 900; font-size: 13px; padding: 8px 13px; border-radius: 999px; }
+  .dc .vs { position: absolute; left: 14px; top: 14px; z-index: 2; background: rgba(0,0,0,.45); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
+  .cmpbtn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; padding: 16px; border-radius: 18px; background: #0f2a3a; color: #fff; font-size: 16px; font-weight: 900; }
+  .whyc { margin-top: 20px; }
+  .whyc .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .xc { border-radius: 16px; padding: 12px; background: #fff; border: 1px solid var(--line); }
+  .xc b { display: block; font-size: 15px; } .xc b s { color: #dc2626; text-decoration-thickness: 2px; }
+  .xc span { font-size: 12.5px; color: var(--sub); line-height: 1.5; display: block; margin-top: 3px; }
+  .xc .t { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #fee2e2; color: #b91c1c; }
+  .whyc p.so2 { margin-top: 10px; font-size: 14px; font-weight: 800; text-align: center; color: var(--pri); }
+
+  /* 상단 전환 메뉴 */
+  .seg { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 55; display: flex; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(15,42,58,.82); backdrop-filter: blur(10px); box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+  .seg button { color: #fff; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+  .seg button.on { background: #fff; color: #0f2a3a; }
+  .seg .home { padding: 8px 10px; }
+  body.landing .seg { display: none; }
+  [hidden] { display: none !important; }
+
+  /* 푸꾸옥 상단 */
+  .pqtop { position: relative; height: clamp(340px, 86vw, 460px); overflow: hidden; color: #fff; }
+  .pqtop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pqtop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,20,70,.15) 30%, rgba(40,20,70,.65) 100%); }
+  .pqtop .txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 0 20px 22px; max-width: 720px; margin: 0 auto; }
+  .pqtop .pill { color: #c2410c; }
+  .pqtop h1 { font-size: clamp(28px, 7.4vw, 42px); font-weight: 900; margin: 10px 0 6px; line-height: 1.2; text-shadow: 0 3px 14px rgba(0,0,0,.35); }
+  .pqtop p { font-size: 13.5px; line-height: 1.6; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+  .top, .pqtop { padding-top: 0; }
+  body.pq .shore { background: linear-gradient(180deg, #d4687a, var(--bg)); }
+  .leg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .lg { background: #fffaf6; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .lg small { font-size: 11.5px; color: var(--sub); font-weight: 700; } .lg b { display: block; font-size: 16px; font-weight: 900; margin: 2px 0; font-variant-numeric: tabular-nums; } .lg span { font-size: 12px; color: var(--sub); }
+  .hotel2 { display: flex; gap: 12px; align-items: center; margin-top: 8px; background: #fffaf6; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; }
+  .hotel2 img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; }
+  .hotel2 b { display: block; font-size: 14.5px; font-weight: 900; } .hotel2 small { font-size: 12px; color: var(--sub); line-height: 1.5; }
+
+  /* 비교 */
+  .cmpv { padding-top: 64px; }
+  .cmp2 { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+  .cmp2 th, .cmp2 td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+  .cmp2 thead th { position: sticky; top: 58px; background: #fff; z-index: 2; font-size: 15px; font-weight: 900; }
+  .cmp2 th.r { width: 76px; text-align: left; color: var(--sub); font-weight: 700; font-size: 12.5px; }
+  .cmp2 .gc { color: #0f766e; } .cmp2 .pc { color: #c2410c; }
+  .cmp2 td b { font-weight: 900; }
+  .cmp2 tr.tot td { font-size: 16px; font-weight: 900; background: #fbfdfd; }
+  .cmp2 .win { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: #dcfce7; color: #15803d; }
+  .daycmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .dcol { border-radius: 14px; padding: 10px 11px; font-size: 12.5px; line-height: 1.55; }
+  .dcol.g { background: #e6f7f5; } .dcol.p { background: #fff1e6; }
+  .dcol h5 { font-size: 13px; font-weight: 900; margin-bottom: 4px; }
+  .dcol li { list-style: none; } .dcol li::before { content: "· "; }
+  .dh2 { font-size: 13px; font-weight: 900; margin-top: 14px; }
+  .vsum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .vs1 { border-radius: 14px; padding: 12px; border: 1px solid var(--line); background: #fff; }
+  .vs1 b { display: block; font-size: 14px; font-weight: 900; } .vs1 span { font-size: 13px; color: var(--sub); }
+  .gobtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .gobtns button { padding: 14px 8px; border-radius: 14px; font-weight: 900; font-size: 14.5px; color: #fff; }
 </style>
 </head>
-<body>
-<header class="top" id="top">
-  <img class="hero-img" src="guam-hero.png" alt="2027.03 괌 10명 가족여행 · 3/12(금)~3/15(월) 2박 4일 · 대한항공 + 롯데 호텔 괌 클럽룸 · 성인 6명, 아이 3명, 아기 1명" />
-  <div class="shine"></div>
-  <div id="fx"></div>
-</header>
-<div class="shore" id="shore"></div>
+<body class="landing">
+<nav class="seg" id="seg" aria-label="여행지 전환">
+  <button type="button" class="home" data-go="" aria-label="처음으로">🏠</button>
+  <button type="button" data-go="guam">🌴 괌</button>
+  <button type="button" data-go="pq">🌅 푸꾸옥</button>
+  <button type="button" data-go="compare">⚖️ 비교</button>
+</nav>
 
-<main class="wrap">
-  <div class="asof reveal">
-    <div class="ic">📌</div>
-    <div><b>2026년 12월 5일, 지금 시점 기준 일정이에요</b><span>항공·호텔 요금과 시간은 실제 예약할 때 달라질 수 있어요. 확정이 아니라 <u>투표용 초안</u>이에요.</span></div>
+<!-- 1) 첫 화면: 어디로? -->
+<section class="pick" id="pickView">
+  <div class="in">
+    <span class="pill">2027.03 FAMILY TRIP</span>
+    <h1>이번 가족여행,<br />어디로 떠날까요? ✈️</h1>
+    <p class="lead">3/12(금) ~ 3/15(월) · 2박 4일 · 10명<br />두 곳 중 하나를 눌러 일정을 보고, 마음에 들면 찬성 · 아니면 반대에 이유를 남겨 주세요.</p>
+    <div class="dest">
+      <button type="button" class="dc g" data-go="guam"><img src="guam-hero.png" alt="" /><span class="vs">미국령 · 직항 4시간 반</span><span class="go">일정 보기 ›</span><div class="b"><div class="fl">대한항공 · 롯데 호텔 괌 클럽룸</div><h2>🌴 괌</h2><div class="m">라운지 3종 포함 호캉스 + 시내·야시장<br />예상 총 8,332,970원 · 성인 1인당 약 139만원</div></div></button>
+      <button type="button" class="dc p" data-go="pq"><img src="img/pq_kiss2.jpg" alt="" /><span class="vs">베트남 섬 · 직항 6시간</span><span class="go">일정 보기 ›</span><div class="b"><div class="fl">선푸꾸옥항공 · 라 페스타 바이 힐튼</div><h2>🌅 푸꾸옥</h2><div class="m">선셋타운 노을 + 혼텀 케이블카·워터파크<br />예상 총 8,380,903원 · 성인 1인당 약 140만원</div></div></button>
+    </div>
+    <button type="button" class="cmpbtn" data-go="compare">⚖️ 두 곳 한눈에 비교하기</button>
+    <div class="whyc">
+      <h3 class="sec-title" style="font-size:17px">🧭 일본·베트남 도시는 왜 빠졌나요?</h3>
+      <div class="row">
+        <div class="xc"><b>🗾 <s>일본</s></b><span>이미 가족이 다 같이 다녀와서 새로움이 적어요.</span><span class="t">이미 다녀옴</span></div>
+        <div class="xc"><b>🛵 <s>다낭·나트랑</s></b><span>도시 여행은 물가·항공·숙소비가 예전보다 올랐고, 아기 동반엔 위생이 걱정돼요.</span><span class="t">가성비↓ · 위생</span></div>
+      </div>
+      <p class="so2">그래서 리조트에서 편하게 쉬는 섬 휴양지 2곳으로 좁혔어요 🏝️</p>
+    </div>
   </div>
+</section>
 
-  <section class="card reveal" id="why">
-    <h2 class="sec-title">🧭 왜 일본·베트남이 아니고 괌일까요?</h2>
-    <p class="sec-sub">후보지를 다시 따져 보고 괌으로 바꿨어요.</p>
-    <div class="out">
-      <div class="oc jp"><span class="big-x">✕</span><div class="em">🗾</div><h4>일본</h4><p>이미 가족이 다 같이 다녀온 곳이라 새로움이 적어요.</p><span class="why">이미 다녀옴</span></div>
-      <div class="oc vn"><span class="big-x">✕</span><div class="em">🛵</div><h4>베트남</h4><p>물가가 예전 같지 않고 항공·숙소비가 많이 올랐어요. 아이·아기 위생도 걱정돼요.</p><span class="why">가성비↓ · 위생</span></div>
-    </div>
-    <table class="cmp"><thead><tr><th></th><th>일본</th><th>베트남</th><th class="g">괌</th></tr></thead><tbody>
-      <tr><td>새로운 경험</td><td class="bad">✕</td><td>○</td><td class="g">○</td></tr>
-      <tr><td>가격 체감</td><td>△</td><td class="mid">예전보다↑</td><td class="g">라운지 포함</td></tr>
-      <tr><td>위생·청결</td><td>○</td><td class="bad">걱정</td><td class="g">○</td></tr>
-      <tr><td>아기 동반</td><td>○</td><td class="mid">△</td><td class="g">리조트 편함</td></tr>
-    </tbody></table>
-    <p class="so">그래서, 괌! 🌴<small>직항 약 4시간 반 · 바다 바로 앞 호텔 · 10명 함께</small></p>
-  </section>
+<!-- 2) 여행지 화면 -->
+<div id="destView" hidden>
+  <header class="top" id="topG"><img class="hero-img" src="guam-hero.png" alt="2027.03 괌 10명 가족여행 · 3/12(금)~3/15(월) 2박 4일 · 대한항공 + 롯데 호텔 괌 클럽룸" /><div class="shine"></div><div class="fx"></div></header>
+  <header class="pqtop" id="topP" hidden><img src="img/pq_kiss2.jpg" alt="푸꾸옥 선셋타운 키스 브릿지 노을" /><div class="shine"></div><div class="fx"></div>
+    <div class="txt"><span class="pill">PHU QUOC FAMILY TRIP</span><h1>2027.03 푸꾸옥<br />10명 가족여행</h1><p>3/12(금) ~ 3/15(월) · 2박 4일 · 선푸꾸옥항공 + 라 페스타 바이 힐튼<br />성인 6명 · 아이 3명(만 11·9·6세) · 아기 1명(12개월)</p></div></header>
+  <div class="shore" id="shore"></div>
+  <main class="wrap">
+    <div class="asof reveal"><div class="ic">📌</div><div><b>2026년 12월 5일, 지금 시점 기준 일정이에요</b><span id="asofSub"></span></div></div>
+    <section class="card reveal" id="tripCard"></section>
+    <section class="card reveal" id="moneyCard"></section>
+    <div id="days"></div>
+    <p class="foot" id="foot"></p>
 
-  <section class="card reveal">
-    <h2 class="sec-title">예상 경비 요약 <small style="font-size:13px;color:var(--sub);font-weight:700">(10명 기준)</small></h2>
-    <p class="sec-sub">여유금 포함 총 예산 · 2026-12-05 조회 기준</p>
-    <div class="budget-grid">
-      <div class="bi"><small>✈️ 항공권 (대한항공 10명)</small><b>4,486,300원</b></div>
-      <div class="bi"><small>🏨 숙소 (롯데 클럽룸 2박·3실)</small><b>2,201,670원</b></div>
-      <div class="bi"><small>🚐 현지 교통 (밴·택시)</small><b>555,000원</b></div>
-      <div class="bi"><small>🍽️ 식비·마트·쇼핑</small><b>690,000원</b></div>
-    </div>
-    <div class="total">
-      <small>예상 총비용 7,932,970원 + 여유금 400,000원<br />성인 6명 기준 1인당 약 <b>1,389,000원</b></small>
-      <span class="big">총 8,332,970원</span>
-    </div>
-  </section>
+    <section class="card vote reveal" id="vote">
+      <h2 class="sec-title"><span id="voteTitle">🗳️ 이 일정, 어때요?</span> <span class="live" id="live" hidden><i></i>실시간</span></h2>
+      <p class="sec-sub">어른 6명만 투표해요 (아이들은 제외). 괌·푸꾸옥 각각 따로 투표해요. 반대라면 이유를 꼭 남겨 주세요.</p>
+      <div class="seats" id="seats"></div>
+      <div class="bar"><i class="y" id="barY"></i><i class="n" id="barN"></i></div>
+      <div class="cnt"><span>찬성 <b class="y" id="cY">0</b> · 반대 <b class="n" id="cN">0</b></span><span id="cLeft">6명 중 0명 투표</span></div>
+      <div class="voters" id="voters"></div>
+      <div class="field"><label for="nm">이름 <span class="req">필수</span></label><input id="nm" maxlength="10" placeholder="예) 큰아빠, 엄마, 이모" autocomplete="off" /></div>
+      <div class="vbtns"><button class="vb yes" data-v="yes" type="button">👍 찬성</button><button class="vb no" data-v="no" type="button">✋ 반대</button></div>
+      <div class="field reason" id="reasonBox"><label for="rs">반대하는 이유 <span class="req">필수</span></label><textarea id="rs" maxlength="300" placeholder="예) 3월은 아이 개학 주간이라 어려워요 / 예산이 조금 부담돼요"></textarea><div class="err" id="err">반대 이유를 5자 이상 적어 주세요.</div></div>
+      <button class="submit" id="submit" type="button" disabled>투표하기</button>
+      <div class="done" id="done"></div>
+      <p class="mine" id="mine" hidden></p>
+      <div class="cmts"><h4>💬 반대 의견 <span id="cmtN" style="color:var(--no)">0</span></h4><div id="cmtList"><div class="empty">불러오는 중…</div></div></div>
+    </section>
 
-  <div id="days"></div>
-  <p class="foot">※ 롯데 호텔 클럽 라운지 3종(조식·애프터눈티·해피아워) 체크아웃 전까지 포함<br />※ 2026-12-05 조회 기준 · 요금과 운항 시간은 바뀔 수 있어요</p>
+    <section class="card poster reveal" id="share">
+      <h2 class="sec-title">📲 일정 한 장으로 저장하기</h2>
+      <p class="sec-sub">휴대폰에 저장해 두고 여행 중에도 바로 꺼내 보세요.</p>
+      <img id="posterImg" alt="전체 일정 한 장 요약" />
+      <div class="share-btns"><button type="button" class="sb1" id="shareBtn">📤 일정 공유하기</button><a class="sb2" id="saveBtn" download>💾 이미지 저장</a></div>
+      <p class="tip">저장이 안 되면 위 이미지를 <b>길게 눌러</b> "이미지 저장"을 눌러 주세요.</p>
+    </section>
+    <button type="button" class="cmpbtn" data-go="compare" style="margin-top:16px">⚖️ 괌 vs 푸꾸옥 비교하기</button>
+  </main>
+</div>
 
-  <section class="card vote reveal" id="vote">
-    <h2 class="sec-title">🗳️ 이 일정, 어때요? <span class="live" id="live" hidden><i></i>실시간</span></h2>
-    <p class="sec-sub">어른 6명만 투표해요 (아이들은 제외). 반대라면 이유를 꼭 남겨 주세요. 다음 안을 만들 때 그대로 반영할게요.</p>
-    <div class="seats" id="seats"></div>
-    <div class="bar"><i class="y" id="barY"></i><i class="n" id="barN"></i></div>
-    <div class="cnt" id="cntRow"><span>찬성 <b class="y" id="cY">0</b> · 반대 <b class="n" id="cN">0</b></span><span id="cLeft">6명 중 0명 투표</span></div>
-    <div class="voters" id="voters"></div>
-
-    <div class="field"><label for="nm">이름 <span class="req">필수</span></label><input id="nm" maxlength="10" placeholder="예) 큰아빠, 엄마, 이모" autocomplete="off" /></div>
-    <div class="vbtns"><button class="vb yes" data-v="yes" type="button">👍 찬성</button><button class="vb no" data-v="no" type="button">✋ 반대</button></div>
-    <div class="field reason" id="reasonBox"><label for="rs">반대하는 이유 <span class="req">필수</span></label><textarea id="rs" maxlength="300" placeholder="예) 3월은 아이 개학 주간이라 어려워요 / 예산이 조금 부담돼요"></textarea><div class="err" id="err">반대 이유를 5자 이상 적어 주세요.</div></div>
-    <button class="submit" id="submit" type="button" disabled>투표하기</button>
-    <div class="done" id="done"></div>
-    <p class="mine" id="mine" hidden></p>
-
-    <div class="cmts"><h4>💬 반대 의견 <span id="cmtN" style="color:var(--no)">0</span></h4><div id="cmtList"><div class="empty">불러오는 중…</div></div></div>
-  </section>
-
-  <section class="card poster reveal" id="share">
-    <h2 class="sec-title">📲 일정 한 장으로 저장하기</h2>
-    <p class="sec-sub">휴대폰에 저장해 두고 여행 중에도 바로 꺼내 보세요.</p>
-    <img id="posterImg" src="guam-schedule.png" alt="괌 가족여행 전체 일정 한 장 요약" loading="lazy" />
-    <div class="share-btns">
-      <button type="button" class="sb1" id="shareBtn">📤 일정 공유하기</button>
-      <a class="sb2" id="saveBtn" href="guam-schedule.png" download="괌-가족여행-일정.png">💾 이미지 저장</a>
-    </div>
-    <p class="tip">저장이 안 되면 위 이미지를 <b>길게 눌러</b> "이미지 저장"을 눌러 주세요.</p>
-  </section>
-</main>
+<!-- 3) 비교 화면 -->
+<div id="cmpView" class="cmpv" hidden>
+  <main class="wrap">
+    <section class="card">
+      <h2 class="sec-title">⚖️ 괌 vs 푸꾸옥 한눈에</h2>
+      <p class="sec-sub">같은 날짜(3/12~3/15) · 10명 기준 · 2026-12-05 조회 기준</p>
+      <table class="cmp2" id="cmpTable"></table>
+      <h3 class="dh2">🗳️ 지금 투표 현황</h3>
+      <div class="vsum"><div class="vs1"><b class="gc" style="color:#0f766e">🌴 괌</b><span id="vsG">불러오는 중…</span></div><div class="vs1"><b style="color:#c2410c">🌅 푸꾸옥</b><span id="vsP">불러오는 중…</span></div></div>
+      <div class="gobtns"><button type="button" data-go="guam" style="background:#0f9488">🌴 괌 일정 보기</button><button type="button" data-go="pq" style="background:#ea580c">🌅 푸꾸옥 일정 보기</button></div>
+    </section>
+    <section class="card">
+      <h2 class="sec-title">📅 하루씩 나란히 보기</h2>
+      <div id="dayCmp"></div>
+    </section>
+  </main>
+</div>
 
 <a class="arc-fab" id="arcFab" href="https://lmc0591.github.io/MC_Arcade/" target="_blank" rel="noopener">🕹️ 쉬어가기</a>
 <button type="button" class="bgm-btn" id="bgmBtn" aria-label="배경음악 켜기/끄기">🎵 음악 켜기</button>
@@ -286,27 +372,11 @@
 <script>
 (function () {
   function $(s) { return document.querySelector(s); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); }
+  function won(n) { return n.toLocaleString("ko-KR") + "원"; }
   function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2200); }
   window.__toast = toast;
 
-  /* ---------- 상단 효과 ---------- */
-  var fx = $("#fx");
-  for (var j = 0; j < 16; j++) { var s = document.createElement("div"); s.className = "sparkle"; s.style.left = (66 + Math.random() * 34) + "%"; s.style.top = (78 + Math.random() * 20) + "%"; s.style.animationDelay = (-Math.random() * 3) + "s"; s.style.animationDuration = (1.4 + Math.random() * 2) + "s"; fx.appendChild(s); }
-  for (var b = 0; b < 7; b++) { var u = document.createElement("div"); u.className = "bubble"; var z = 6 + Math.random() * 12; u.style.width = u.style.height = z + "px"; u.style.left = (70 + Math.random() * 30) + "%"; u.style.animationDuration = (6 + Math.random() * 6) + "s"; u.style.animationDelay = (-Math.random() * 10) + "s"; fx.appendChild(u); }
-  var wh = ""; ["#7fd8e2", "#4cc3d3", "#eaf7f7"].forEach(function (col, i) {
-    var y = 18 + i * 22, amp = 9 - i * 2, d = "M0 " + y; for (var k = 0; k < 8; k++) d += " q 100 " + (k % 2 ? amp : -amp) + " 200 0"; d += " V 200 H 0 Z";
-    wh += '<svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" style="animation-duration:' + (12 + i * 5) + 's;' + (i % 2 ? "animation-direction:reverse;" : "") + '"><path d="' + d + '" fill="' + col + '"/></svg>';
-  });
-  $("#shore").innerHTML = wh;
-
-  /* ---------- 일정 ---------- */
-  var DAYS = [
-    { t: "DAY 1 · 3/12(금)", h: "도착 · 라운지 · ABC스토어", dot: "#0f9488", c: "d1", items: [["09:50", "인천 출발 (KE415 · 기내식)", "ke"], ["15:05", "괌 도착 · 한인 밴 타고 호텔 체크인", "gum"], ["17:00", "클럽 라운지 해피아워 (저녁 세미뷔페·주류)", "lounge"], ["18:00", "ABC스토어 쇼핑 구경 (호텔 앞 · 밤 10시 마감)", "abc"], ["19:00", "<span class=ch>택1</span>호텔 수영장 물놀이 / 투몬 비치 산책", "beach"]] },
-    { t: "DAY 2 · 3/13(토)", h: "호캉스 · 셔틀 & K마트 쇼핑", dot: "#e2563f", c: "d2", items: [["08:00", "라세느 조식 뷔페", "buffet"], ["10:00", "<span class=ch>택1</span>호텔 수영장 / 돈키호테 무료 셔틀(갈 때 30분·올 때 12분)", "pool"], ["14:00", "클럽 라운지 애프터눈 티", "tea"], ["15:00", "투몬 비치 물놀이", "beach"], ["17:00", "클럽 라운지 해피아워 (저녁 식사 · 19시 마감)", "lounge"], ["18:30", "K마트 (택시 2대 · 피자·과자·생필품)", "kmart"], ["20:30", "다같이 야식 (K마트에서 산 것) & 산책 자유", "pizza"]] },
-    { t: "DAY 3 · 3/14(일)", h: "시내 투어 · 쇼핑 · 일요일 야시장", dot: "#d97706", c: "d3", items: [["08:00", "라세느 조식 뷔페", "buffet"], ["09:30", "<span class=ch>택1</span>호텔 수영장 / 프란시스 베이크하우스(도보 4분)", "bakery"], ["12:00", "체크아웃 & 벨데스크 캐리어 무료 보관", "bell"], ["12:30", "한인 밴 출발 (2시간 코스)", "van"], ["12:50", "스페인 광장 (또는 사랑의 절벽 · 추후 택1)", "spain+lovers"], ["13:30", "에메랄드 밸리", "emerald"], ["14:30", "마이크로네시아 몰 하차 (판다 익스프레스 점심 · 로스 쇼핑)", "mmall"], ["17:30", "택시 2대로 투몬 시내 이동 (더 플라자 · 두짓 플레이스 · JP 슈퍼스토어)", "jp"], ["18:30", "일요일 야시장(투몬 샌즈 플라자, ~21시) 구경 & 저녁", "night"], ["21:00", "ABC스토어 음료·간식 구매 (밤 10시 마감)", "abc"], ["21:30", "호텔 로비 복귀 · 짐 찾기 & 로비 휴식", "hotel"], ["23:30", "한인 밴 타고 공항 이동 (사전 예약)", "gum"]] },
-    { t: "DAY 4 · 3/15(월)", h: "새벽 귀국", dot: "#4f46e5", c: "d4", items: [["02:40", "괌 출발 (KE418)", "ke"], ["06:30", "인천국제공항 도착", "icn"]] }
-  ];
+  /* ---------- 사진 ---------- */
   var C = "https://commons.wikimedia.org/wiki/File:";
   var PH = {
     ke: ["img/ke.jpg", "대한항공 여객기 (KE415 / KE418 직항)", "Korean_Air_Boeing_777-200_Vancouver.JPG"],
@@ -329,7 +399,22 @@
     jp: ["img/jp.jpg", "투몬 시내 · JP 슈퍼스토어", "JP_Superstore.JPG"],
     night: ["img/night.jpg", "야시장 분위기 (참고 사진)", "Night_in_Public_Market_food_stalls_04.jpg"],
     hotel: ["guam-hero.png", "호텔 로비에서 쉬어가기", null],
-    icn: ["img/icn.jpg", "인천공항 2터미널", "Q31178924_ICN_Terminal_2_01.jpg"]
+    icn: ["img/icn.jpg", "인천공항 2터미널", "Q31178924_ICN_Terminal_2_01.jpg"],
+    pq_plane: ["img/pq_plane.jpg", "선푸꾸옥항공 여객기", "Sun_PhuQuoc_Airways_VN-A286_run_9G501_(Hong_Kong_International_Airport_to_Vietnam_Phu_Quoc_International_Airport)_31-05-2026.jpg"],
+    pq_airport: ["img/pq_airport.jpg", "푸꾸옥 국제공항", "Phu_Quoc_International_Airport.JPG"],
+    pq_lafesta: ["img/pq_lafesta.jpg", "라 페스타 바이 힐튼 (선셋타운)", "La-festa.jpg"],
+    pq_kiss: ["img/pq_kiss.jpg", "키스 브릿지 노을", "Kiss_Bridge_at_sunset_Phu_Quoc_Island_Vietnam.jpg"],
+    pq_kiss2: ["img/pq_kiss2.jpg", "선셋타운 노을", "Kiss_Bridge_Phu_Quoc_aerial_sunset_view.jpg"],
+    pq_night: ["img/pq_night.jpg", "선셋타운 야간 쇼·불꽃", "Sunset_Town_Phu_Quoc_at_night.jpg"],
+    pq_town: ["img/pq_town.jpg", "선셋타운 거리", "Sunset-town-phu-quoc-1.jpg"],
+    pq_cable: ["img/pq_cable.jpg", "혼텀 케이블카", "Hon_Thom_Cable_Car_aerial_view_Phu_Quoc_Island_Vietnam.jpg"],
+    pq_station: ["img/pq_station.jpg", "혼텀 섬 케이블카 역", "Hòn_Thơm_cable_car_station.jpg"],
+    pq_aqua: ["img/pq_aqua.jpg", "아쿠아토피아 워터파크", "Cong-vien-nuoc-aquatopia-5.jpg"],
+    pq_sao: ["img/pq_sao.jpg", "사오 비치", "Bãi_Sao_Beach.jpg"],
+    pq_dinh: ["img/pq_dinh.jpg", "진꺼우 사원", "Dinh_Cậu_Phú_Quốc.jpg"],
+    pq_coast: ["img/pq_coast.jpg", "즈엉동 앞바다", "Hoạt_động_ven_biển_Phú_Quốc,_tỉnh_Kiên_Giang,_Việt_Nam.jpg"],
+    pq_market: ["img/pq_market.jpg", "푸꾸옥 야시장 해산물", "Live_seafood_for_sale_in_Phu_Quoc_night_market_Vietnam.jpg"],
+    pq_massage: ["img/pq_massage.jpg", "발 마사지 (참고 사진)", "Foot_massage_at_a_spa.jpg"]
   };
   function phHtml(key) {
     var caps = [], cr = [], maps = "";
@@ -348,35 +433,148 @@
     if (nx && nx.classList.contains("ph")) { nx.remove(); b.classList.remove("on"); b.textContent = "📷"; b.setAttribute("aria-expanded", "false"); return; }
     li.insertAdjacentHTML("afterend", phHtml(b.dataset.ph)); b.classList.add("on"); b.textContent = "✕"; b.setAttribute("aria-expanded", "true");
   });
-  var ARC = '<a class="arcade reveal" href="https://lmc0591.github.io/MC_Arcade/" target="_blank" rel="noopener"><div class="joy">🕹️</div><div><b>일정 보다 지루하면? 잠깐 쉬어가요!</b><span>가족오락실에서 한 판 하고 다시 와요</span></div><div class="go"><small>OPEN</small>오락실 ▶</div></a>';
-  $("#days").innerHTML = DAYS.map(function (d, i) {
-    return '<section class="card day reveal"><div class="day-h"><span class="tag ' + d.c + '">' + d.t + "</span><h3>" + d.h + '</h3></div><ul class="tl" style="--dot:' + d.dot + '">' + d.items.map(function (it) { return "<li><time>" + it[0] + "</time><span>" + it[1] + '</span><button type="button" class="pb" data-ph="' + it[2] + '" aria-expanded="false" aria-label="사진 보기">📷</button></li>'; }).join("") + "</ul></section>" + (i === 1 ? ARC : "");
-  }).join("");
 
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  /* ---------- 여행지 데이터 ---------- */
+  var D = {
+    guam: {
+      name: "괌", emo: "🌴", doc: "guam2027", poster: "guam-schedule.png", file: "guam-trip-schedule.png",
+      asof: "항공·호텔 요금과 시간은 실제 예약할 때 달라질 수 있어요. 확정이 아니라 <u>투표용 초안</u>이에요.",
+      air: "대한항공", airShort: "대한항공 직항", out: ["09:50", "15:05", "4시간 15분"], ret: ["02:40", "06:30", "3/15(월) 새벽 출발"],
+      hotelName: "롯데 호텔 괌 클럽룸", hotelNote: "클럽 라운지 3종(조식·애프터눈티·해피아워) 포함", hotelImg: "guam-hero.png",
+      money: [["✈️ 항공권 (대한항공 10명)", 4486300], ["🏨 숙소 (롯데 클럽룸 2박·3실)", 2201670], ["🚐 현지 교통 (밴·택시)", 555000], ["🍽️ 식비·마트·쇼핑", 690000]],
+      spare: 400000, total: 8332970, perAdult: 1389000,
+      foot: "※ 롯데 호텔 클럽 라운지 3종(조식·애프터눈티·해피아워) 체크아웃 전까지 포함<br />※ 2026-12-05 조회 기준 · 요금과 운항 시간은 바뀔 수 있어요",
+      pros: "라운지 포함이라 식사 걱정 적음 · 쇼핑 · 한국어 소통 쉬움", cons: "볼거리는 쇼핑·해변 위주",
+      days: [
+        ["도착 · 라운지 · ABC스토어", [["09:50", "인천 출발 (KE415 · 기내식)", "ke"], ["15:05", "괌 도착 · 한인 밴 타고 호텔 체크인", "gum"], ["17:00", "클럽 라운지 해피아워 (저녁 세미뷔페·주류)", "lounge"], ["18:00", "ABC스토어 쇼핑 구경 (호텔 앞 · 밤 10시 마감)", "abc"], ["19:00", "<span class=ch>택1</span>호텔 수영장 물놀이 / 투몬 비치 산책", "beach"]]],
+        ["호캉스 · 셔틀 & K마트 쇼핑", [["08:00", "라세느 조식 뷔페", "buffet"], ["10:00", "<span class=ch>택1</span>호텔 수영장 / 돈키호테 무료 셔틀(갈 때 30분·올 때 12분)", "pool"], ["14:00", "클럽 라운지 애프터눈 티", "tea"], ["15:00", "투몬 비치 물놀이", "beach"], ["17:00", "클럽 라운지 해피아워 (저녁 식사 · 19시 마감)", "lounge"], ["18:30", "K마트 (택시 2대 · 피자·과자·생필품)", "kmart"], ["20:30", "다같이 야식 (K마트에서 산 것) & 산책 자유", "pizza"]]],
+        ["시내 투어 · 쇼핑 · 일요일 야시장", [["08:00", "라세느 조식 뷔페", "buffet"], ["09:30", "<span class=ch>택1</span>호텔 수영장 / 프란시스 베이크하우스(도보 4분)", "bakery"], ["12:00", "체크아웃 & 벨데스크 캐리어 무료 보관", "bell"], ["12:30", "한인 밴 출발 (2시간 코스)", "van"], ["12:50", "스페인 광장 (또는 사랑의 절벽 · 추후 택1)", "spain+lovers"], ["13:30", "에메랄드 밸리", "emerald"], ["14:30", "마이크로네시아 몰 하차 (판다 익스프레스 점심 · 로스 쇼핑)", "mmall"], ["17:30", "택시 2대로 투몬 시내 이동 (더 플라자 · 두짓 플레이스 · JP 슈퍼스토어)", "jp"], ["18:30", "일요일 야시장(투몬 샌즈 플라자, ~21시) 구경 & 저녁", "night"], ["21:00", "ABC스토어 음료·간식 구매 (밤 10시 마감)", "abc"], ["21:30", "호텔 로비 복귀 · 짐 찾기 & 로비 휴식", "hotel"], ["23:30", "한인 밴 타고 공항 이동 (사전 예약)", "gum"]]],
+        ["새벽 귀국", [["02:40", "괌 출발 (KE418)", "ke"], ["06:30", "인천국제공항 도착", "icn"]]]
+      ]
+    },
+    pq: {
+      name: "푸꾸옥", emo: "🌅", doc: "pq2027", poster: "pq-schedule.png", file: "phuquoc-trip-schedule.png",
+      asof: "항공권·호텔 요금은 오늘 Google 항공편·호텔에서 실시간 조회한 값이에요. 예약할 때 달라질 수 있어요. 확정이 아니라 <u>투표용 초안</u>이에요.",
+      air: "선푸꾸옥항공", airShort: "선푸꾸옥항공 직항", out: ["12:25", "16:25", "6시간 (현지 시각)"], ret: ["02:40", "09:55", "3/15(월) 새벽 출발 (현지 시각)"],
+      hotelName: "라 페스타 푸꾸옥 큐리오 컬렉션 바이 힐튼", hotelNote: "5성 · 선셋타운 한가운데 · 1박 316,656원 · 4.7점(3.3천 리뷰)", hotelImg: "img/pq_lafesta.jpg",
+      money: [["✈️ 항공권 (선푸꾸옥항공 10명)", 4780967], ["🏨 숙소 (라 페스타 2박·3실)", 1899936], ["🚐 현지 교통·입장권 (예상)", 650000], ["🍽️ 식비·마트·쇼핑 (예상)", 650000]],
+      spare: 400000, total: 8380903, perAdult: 1397000,
+      foot: "※ 시간은 모두 현지 시각 (푸꾸옥은 한국보다 2시간 느려요)<br />※ 항공권 = 성인 왕복 525,381원 × (성인 6 + 아이 3 + 아기 1은 성인가의 10%) · 호텔은 2인 1실 기준이라 아이 추가 요금이 붙을 수 있어요<br />※ 현지 교통·입장권·식비는 예상치 · 2026-12-05 Google 항공편·호텔 조회 기준",
+      pros: "노을·케이블카·워터파크 등 볼거리 · 같은 돈에 리조트 숙소", cons: "비행 6시간 · 라운지 없음(식비 따로)",
+      days: [
+        ["도착 · 선셋타운 노을", [["12:25", "인천 출발 (선푸꾸옥항공 직항)", "pq_plane"], ["16:25", "푸꾸옥 도착 · 한인 밴 타고 호텔", "pq_airport"], ["17:30", "라 페스타 체크인 (선셋타운)", "pq_lafesta"], ["18:00", "키스 브릿지 노을 산책", "pq_kiss"], ["19:30", "선셋타운 저녁 & 야간 쇼 구경", "pq_night"]]],
+        ["혼텀 섬 하루 · 워터파크", [["08:00", "호텔 조식", "buffet"], ["09:30", "혼텀 케이블카 (바다 위를 건너는 케이블카)", "pq_cable"], ["10:30", "<span class=ch>택1</span>아쿠아토피아 워터파크 / 혼텀 해변", "pq_aqua"], ["13:00", "혼텀 섬 안에서 점심", "pq_station"], ["15:30", "케이블카로 복귀 · 호텔 수영장 휴식", "pq_lafesta"], ["18:00", "선셋타운 노을 & 저녁", "pq_kiss2"], ["20:30", "다같이 야식 & 산책 자유", "pq_town"]]],
+        ["시내 투어 · 야시장 · 새벽 출국", [["08:00", "호텔 조식", "buffet"], ["09:30", "<span class=ch>택1</span>호텔 수영장 / 선셋타운 산책", "pq_town"], ["12:00", "체크아웃 & 짐 보관", "bell"], ["12:30", "한인 밴 투어 출발", "van"], ["13:00", "사오 비치 (하얀 모래 해변)", "pq_sao"], ["15:00", "진꺼우 사원 (바닷가 바위 위 사원)", "pq_dinh"], ["16:00", "즈엉동 시내 · 카페 휴식", "pq_coast"], ["18:00", "푸꾸옥 야시장 구경 & 해산물 저녁", "pq_market"], ["20:30", "<span class=ch>선택</span>가족 마사지", "pq_massage"], ["22:30", "호텔 복귀 · 짐 찾기", "pq_lafesta"], ["23:30", "한인 밴 타고 공항 이동", "pq_airport"]]],
+        ["새벽 귀국", [["02:40", "푸꾸옥 출발 (선푸꾸옥항공)", "pq_plane"], ["09:55", "인천국제공항 도착 (한국 시각)", "icn"]]]
+      ]
+    }
+  };
+  window.__D = D;
+
+  var ARC = '<a class="arcade reveal" href="https://lmc0591.github.io/MC_Arcade/" target="_blank" rel="noopener"><div class="joy">🕹️</div><div><b>일정 보다 지루하면? 잠깐 쉬어가요!</b><span>가족오락실에서 한 판 하고 다시 와요</span></div><div class="go"><small>OPEN</small>오락실 ▶</div></a>';
+  var DT = ["DAY 1 · 3/12(금)", "DAY 2 · 3/13(토)", "DAY 3 · 3/14(일)", "DAY 4 · 3/15(월)"], DOT = ["#0f9488", "#e2563f", "#d97706", "#4f46e5"], TC = ["d1", "d2", "d3", "d4"];
+
+  /* ---------- 효과 ---------- */
+  document.querySelectorAll(".fx").forEach(function (fx) {
+    for (var j = 0; j < 16; j++) { var s = document.createElement("div"); s.className = "sparkle"; s.style.left = (66 + Math.random() * 34) + "%"; s.style.top = (78 + Math.random() * 20) + "%"; s.style.animationDelay = (-Math.random() * 3) + "s"; s.style.animationDuration = (1.4 + Math.random() * 2) + "s"; fx.appendChild(s); }
+    for (var b = 0; b < 7; b++) { var u = document.createElement("div"); u.className = "bubble"; var z = 6 + Math.random() * 12; u.style.width = u.style.height = z + "px"; u.style.left = (70 + Math.random() * 30) + "%"; u.style.animationDuration = (6 + Math.random() * 6) + "s"; u.style.animationDelay = (-Math.random() * 10) + "s"; fx.appendChild(u); }
+  });
+  function shore(cols) {
+    var wh = ""; cols.forEach(function (col, i) { var y = 18 + i * 22, amp = 9 - i * 2, d = "M0 " + y; for (var k = 0; k < 8; k++) d += " q 100 " + (k % 2 ? amp : -amp) + " 200 0"; d += " V 200 H 0 Z"; wh += '<svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" style="animation-duration:' + (12 + i * 5) + 's;' + (i % 2 ? "animation-direction:reverse;" : "") + '"><path d="' + d + '" fill="' + col + '"/></svg>'; });
+    $("#shore").innerHTML = wh;
+  }
+
+  /* ---------- 여행지 화면 그리기 ---------- */
+  var cur = null, io = null;
+  function renderDest(k) {
+    var d = D[k];
+    document.body.classList.toggle("pq", k === "pq");
+    $("#topG").hidden = k !== "guam"; $("#topP").hidden = k !== "pq";
+    shore(k === "pq" ? ["#f0a07a", "#e07a7a", "#fff6ee"] : ["#7fd8e2", "#4cc3d3", "#eaf7f7"]);
+    $("#asofSub").innerHTML = d.asof;
+    $("#tripCard").innerHTML = '<h2 class="sec-title">✈️ 항공 · 🏨 숙소</h2>' +
+      '<div class="leg2"><div class="lg"><small>가는 날 3/12(금) · ' + d.airShort + "</small><b>" + d.out[0] + " → " + d.out[1] + "</b><span>" + d.out[2] + '</span></div><div class="lg"><small>오는 날 · ' + d.airShort + "</small><b>" + d.ret[0] + " → " + d.ret[1] + "</b><span>" + d.ret[2] + "</span></div></div>" +
+      '<div class="hotel2"><img src="' + d.hotelImg + '" alt="" /><div><b>' + d.hotelName + "</b><small>" + d.hotelNote + "</small></div></div>";
+    $("#moneyCard").innerHTML = '<h2 class="sec-title">예상 경비 요약 <small style="font-size:13px;color:var(--sub);font-weight:700">(10명 기준)</small></h2><p class="sec-sub">여유금 포함 총 예산 · 2026-12-05 조회 기준</p><div class="budget-grid">' +
+      d.money.map(function (m) { return '<div class="bi"><small>' + m[0] + "</small><b>" + won(m[1]) + "</b></div>"; }).join("") +
+      '</div><div class="total"><small>예상 총비용 ' + won(d.total - d.spare) + " + 여유금 " + won(d.spare) + "<br />성인 6명 기준 1인당 약 <b>" + won(d.perAdult) + '</b></small><span class="big">총 ' + won(d.total) + "</span></div>";
+    $("#days").innerHTML = d.days.map(function (dd, i) {
+      return '<section class="card day reveal"><div class="day-h"><span class="tag ' + TC[i] + '">' + DT[i] + "</span><h3>" + dd[0] + '</h3></div><ul class="tl" style="--dot:' + DOT[i] + '">' +
+        dd[1].map(function (it) { return "<li><time>" + it[0] + "</time><span>" + it[1] + '</span><button type="button" class="pb" data-ph="' + it[2] + '" aria-expanded="false" aria-label="사진 보기">📷</button></li>'; }).join("") + "</ul></section>" + (i === 1 ? ARC : "");
+    }).join("");
+    $("#foot").innerHTML = d.foot;
+    $("#voteTitle").textContent = "🗳️ " + d.emo + " " + d.name + " 일정, 어때요?";
+    $("#posterImg").src = d.poster; $("#saveBtn").href = d.poster; $("#saveBtn").setAttribute("download", d.file);
+    prefetch(k);
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll("#destView .reveal").forEach(function (el) { el.classList.remove("in"); io.observe(el); });
+    if (window.__vote) window.__vote.setDest(k);
+  }
+
+  /* ---------- 비교 ---------- */
+  function renderCompare() {
+    var g = D.guam, p = D.pq;
+    function row(label, a, b) { return '<tr><th class="r">' + label + "</th><td>" + a + "</td><td>" + b + "</td></tr>"; }
+    var cheaper = g.total <= p.total ? "g" : "p";
+    $("#cmpTable").innerHTML = '<thead><tr><th class="r"></th><th class="gc">🌴 괌</th><th class="pc">🌅 푸꾸옥</th></tr></thead><tbody>' +
+      row("항공", g.airShort, p.airShort) +
+      row("가는 편", "<b>" + g.out[0] + "</b> 출발<br/>" + g.out[1] + " 도착", "<b>" + p.out[0] + "</b> 출발<br/>" + p.out[1] + " 도착 (현지)") +
+      row("오는 편", "<b>" + g.ret[0] + "</b> 출발 (3/15)<br/>" + g.ret[1] + " 인천", "<b>" + p.ret[0] + "</b> 출발 (3/15)<br/>" + p.ret[1] + " 인천") +
+      row("비행 시간", "약 4시간 15분", "약 6시간") +
+      row("시차", "한국보다 1시간 빠름", "한국보다 2시간 느림") +
+      row("숙소", g.hotelName, p.hotelName) +
+      row("항공권", won(g.money[0][1]), won(p.money[0][1])) +
+      row("숙소비", won(g.money[1][1]), won(p.money[1][1])) +
+      row("현지·식비", won(g.money[2][1] + g.money[3][1]), won(p.money[2][1] + p.money[3][1]) + " <small>(예상)</small>") +
+      '<tr class="tot"><th class="r">총액<br/><small style="font-weight:600">여유금 포함</small></th><td class="gc">' + won(g.total) + (cheaper === "g" ? '<span class="win">더 저렴</span>' : "") + '</td><td class="pc">' + won(p.total) + (cheaper === "p" ? '<span class="win">더 저렴</span>' : "") + "</td></tr>" +
+      row("1인당", "약 " + won(g.perAdult), "약 " + won(p.perAdult)) +
+      row("좋은 점", g.pros, p.pros) +
+      row("아쉬운 점", g.cons, p.cons) + "</tbody>";
+    $("#dayCmp").innerHTML = DT.map(function (t, i) {
+      function col(d, cls) { var dd = d.days[i]; return '<div class="dcol ' + cls + '"><h5>' + d.emo + " " + dd[0] + "</h5><ul>" + dd[1].map(function (it) { return "<li>" + it[0] + " " + it[1].replace(/<[^>]+>/g, "").replace(/ \(.*?\)/g, "") + "</li>"; }).join("") + "</ul></div>"; }
+      return '<p class="dh2">' + t + '</p><div class="daycmp">' + col(g, "g") + col(p, "p") + "</div>";
+    }).join("");
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function show(view) {
+    var land = !view;
+    document.body.classList.toggle("landing", land);
+    $("#pickView").hidden = !land;
+    $("#destView").hidden = !(view === "guam" || view === "pq");
+    $("#cmpView").hidden = view !== "compare";
+    document.querySelectorAll(".seg button").forEach(function (b) { b.classList.toggle("on", b.dataset.go === view); });
+    if (view === "guam" || view === "pq") { if (cur !== view) renderDest(view); cur = view; }
+    else { document.body.classList.remove("pq"); }
+    if (view === "compare") renderCompare();
+    $("#arcFab").classList.remove("show");
+    window.scrollTo(0, 0);
+  }
+  function route() { var h = location.hash.replace("#", ""); show(/^(guam|pq|compare)$/.test(h) ? h : ""); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    var go = b.dataset.go; if (("#" + go) === location.hash || (!go && !location.hash)) { route(); return; }
+    location.hash = go; if (!go) history.replaceState(null, "", location.pathname + location.search);
+    if (!go) route();
+  });
+  window.addEventListener("hashchange", route);
+
   var fab = $("#arcFab");
-  window.addEventListener("scroll", function () { var y = scrollY, v = $("#vote").getBoundingClientRect().top; fab.classList.toggle("show", y > 700 && v > innerHeight * 0.6); }, { passive: true });
+  window.addEventListener("scroll", function () { if ($("#destView").hidden) return; var v = $("#vote").getBoundingClientRect().top; fab.classList.toggle("show", scrollY > 700 && v > innerHeight * 0.6); }, { passive: true });
 
   /* ---------- 공유 ---------- */
-  var shareFile = null, shareUrl = location.origin + location.pathname;
-  fetch("guam-schedule.png").then(function (r) { return r.blob(); }).then(function (b) {
-    try { shareFile = new File([b], "guam-trip-schedule.png", { type: "image/png" }); } catch (e) {}
-  }).catch(function () {});
+  var files = {}, shareUrl = location.origin + location.pathname;
+  function prefetch(k) { if (files[k]) return; fetch(D[k].poster).then(function (r) { return r.blob(); }).then(function (b) { try { files[k] = new File([b], D[k].file, { type: "image/png" }); } catch (e) {} }).catch(function () {}); }
   function fallbackSave() { $("#saveBtn").click(); toast("이미지를 저장했어요. 카톡에 사진으로 보내 주세요!"); }
   $("#shareBtn").addEventListener("click", function () {
-    var text = "2027.03 괌 가족여행 일정이에요. 투표는 여기서! " + shareUrl;
-    // 클릭 직후 바로 share를 불러야 휴대폰 공유창이 열려요 (이미지는 미리 받아둠)
-    if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
-      navigator.share({ files: [shareFile], text: text }).catch(function (e) { if (!e || e.name !== "AbortError") fallbackSave(); });
-      return;
-    }
-    if (navigator.share) {
-      navigator.share({ title: "괌 가족여행 일정", text: "2027.03 괌 가족여행 일정 · 투표", url: shareUrl }).catch(function (e) { if (!e || e.name !== "AbortError") fallbackSave(); });
-      return;
-    }
+    var f = files[cur], url = shareUrl + "#" + cur, text = "2027.03 " + D[cur].name + " 가족여행 일정이에요. 투표는 여기서! " + url;
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: text }).catch(function (e) { if (!e || e.name !== "AbortError") fallbackSave(); }); return; }
+    if (navigator.share) { navigator.share({ title: D[cur].name + " 가족여행 일정", text: text, url: url }).catch(function (e) { if (!e || e.name !== "AbortError") fallbackSave(); }); return; }
     fallbackSave();
   });
+
+  window.__route = route;
 })();
 </script>
 
@@ -385,27 +583,40 @@ const toast = window.__toast;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const TOTAL = 6, MYKEY = "guam2027_myname";
-let votes = {}, pick = null, ready = false, saveFn = null;
+const testMode = new URLSearchParams(location.search).get("doc") === "test";
+const all = { guam: {}, pq: {} }, readyMap = { guam: false, pq: false }, saveFns = {};
+let dest = null, pick = null;
 
 function tms(x) { return x && x.toMillis ? x.toMillis() : (typeof x === "number" ? x : Date.now()); }
 function ago(t) { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "방금" : m < 60 ? m + "분 전" : m < 1440 ? Math.round(m / 60) + "시간 전" : Math.round(m / 1440) + "일 전"; }
+function summary(k) {
+  const v = all[k], ns = Object.keys(v); if (!readyMap[k]) return "불러오는 중…";
+  const y = ns.filter((n) => v[n].v === "yes").length, n = ns.length - y;
+  return `👍 ${y} · ✋ ${n} · ${TOTAL}명 중 ${ns.length}명`;
+}
+function renderSummaries() { const g = $("#vsG"), p = $("#vsP"); if (g) g.textContent = summary("guam"); if (p) p.textContent = summary("pq"); }
 function render(popName) {
+  renderSummaries();
+  if (!dest) return;
+  const votes = all[dest];
+  $("#live").hidden = !readyMap[dest];
   const names = Object.keys(votes), y = names.filter((n) => votes[n].v === "yes"), n = names.filter((k) => votes[k].v === "no");
   $("#cY").textContent = y.length; $("#cN").textContent = n.length; $("#cLeft").textContent = `${TOTAL}명 중 ${names.length}명 투표`;
   $("#barY").style.width = (y.length / TOTAL * 100) + "%"; $("#barN").style.width = (n.length / TOTAL * 100) + "%";
-  const seats = names.sort((a, b) => tms(votes[a].at) - tms(votes[b].at));
+  const seats = names.slice().sort((a, b) => tms(votes[a].at) - tms(votes[b].at));
   let h = ""; for (let i = 0; i < TOTAL; i++) { const nm = seats[i]; h += nm ? `<div class="sw"><div class="seat ${votes[nm].v === "yes" ? "y" : "n"}${nm === popName ? " pop" : ""}" title="${esc(nm)}">${votes[nm].v === "yes" ? "👍" : "✋"}</div><span class="sn">${esc(nm)}</span></div>` : '<div class="sw"><div class="seat">·</div><span class="sn e">대기</span></div>'; }
+  $("#seats").innerHTML = h;
   const chips = (arr) => arr.map((k) => `<span class="vchip">${esc(k)}<small>${ago(tms(votes[k].at))}</small></span>`).join("");
   $("#voters").innerHTML = (y.length ? `<div class="vrow y"><b>👍 찬성</b><div>${chips(y)}</div></div>` : "") + (n.length ? `<div class="vrow n"><b>✋ 반대</b><div>${chips(n)}</div></div>` : "");
-  $("#seats").innerHTML = h;
-  const list = n.sort((a, b) => tms(votes[b].at) - tms(votes[a].at));
+  const list = n.slice().sort((a, b) => tms(votes[b].at) - tms(votes[a].at));
   $("#cmtN").textContent = list.length;
-  $("#cmtList").innerHTML = list.length ? list.map((k) => `<div class="cmt"><div class="av">${esc(k.slice(0, 1))}</div><div><div class="who">${esc(k)}<small>${ago(tms(votes[k].at))}</small></div><p>${esc(votes[k].r)}</p></div></div>`).join("") : '<div class="empty">아직 반대 의견이 없어요.</div>';
+  $("#cmtList").innerHTML = !readyMap[dest] ? '<div class="empty">불러오는 중…</div>' : list.length ? list.map((k) => `<div class="cmt"><div class="av">${esc(k.slice(0, 1))}</div><div><div class="who">${esc(k)}<small>${ago(tms(votes[k].at))}</small></div><p>${esc(votes[k].r)}</p></div></div>`).join("") : '<div class="empty">아직 반대 의견이 없어요.</div>';
   const me = localStorage.getItem(MYKEY);
-  if (me && votes[me]) { $("#mine").hidden = false; $("#mine").textContent = `${me}님은 ${votes[me].v === "yes" ? "👍 찬성" : "✋ 반대"}으로 투표했어요. 같은 이름으로 다시 투표하면 바뀌어요.`; }
+  if (me && votes[me]) { $("#mine").hidden = false; $("#mine").textContent = `${me}님은 이 일정에 ${votes[me].v === "yes" ? "👍 찬성" : "✋ 반대"}으로 투표했어요. 같은 이름으로 다시 투표하면 바뀌어요.`; } else $("#mine").hidden = true;
 }
-function valid() { const nm = $("#nm").value.trim(); if (!ready || !nm || !pick) return false; if (pick === "no" && $("#rs").value.trim().length < 5) return false; return true; }
+function valid() { const nm = $("#nm").value.trim(); if (!dest || !readyMap[dest] || !nm || !pick) return false; if (pick === "no" && $("#rs").value.trim().length < 5) return false; return true; }
 function upd() { $("#submit").disabled = !valid(); if (pick === "no" && $("#rs").value.trim().length >= 5) $("#err").classList.remove("show"); }
+function resetForm() { pick = null; document.querySelectorAll(".vb").forEach((x) => x.classList.remove("sel")); $("#reasonBox").classList.remove("show"); $("#rs").value = ""; $("#err").classList.remove("show"); $("#done").classList.remove("show"); upd(); }
 document.querySelectorAll(".vb").forEach((b) => b.addEventListener("click", () => {
   pick = b.dataset.v; document.querySelectorAll(".vb").forEach((x) => x.classList.toggle("sel", x === b));
   $("#reasonBox").classList.toggle("show", pick === "no"); if (pick === "no") setTimeout(() => $("#rs").focus(), 50); upd();
@@ -418,10 +629,11 @@ $("#submit").addEventListener("click", async () => {
   if (!valid()) { if (pick === "no") $("#err").classList.add("show"); return; }
   const nm = $("#nm").value.trim().replace(/[.`\[\]*\/~]/g, "");
   if (!nm) return toast("이름을 다시 적어 주세요");
+  const votes = all[dest];
   if (!votes[nm] && Object.keys(votes).length >= TOTAL) return toast(`이미 ${TOTAL}명이 모두 투표했어요. 이름을 확인해 주세요.`);
   const btn = $("#submit"); btn.disabled = true; btn.textContent = "저장 중…";
   try {
-    await saveFn(nm, pick, pick === "no" ? $("#rs").value.trim() : "");
+    await saveFns[dest](nm, pick, pick === "no" ? $("#rs").value.trim() : "");
     localStorage.setItem(MYKEY, nm);
     $("#done").textContent = pick === "yes" ? "찬성 고마워요! 🌴" : "의견 고마워요. 아래에 올라갔어요.";
     $("#done").classList.add("show"); if (pick === "no") $("#rs").value = "";
@@ -429,6 +641,9 @@ $("#submit").addEventListener("click", async () => {
   } catch (e) { console.error(e); toast("저장하지 못했어요. 잠시 후 다시 해 주세요." + (e && e.code ? " (" + e.code + ")" : "")); }
   btn.textContent = "투표하기"; upd();
 });
+
+window.__vote = { setDest(k) { if (dest !== k) { dest = k; resetForm(); } render(); upd(); } };
+{ const h0 = location.hash.slice(1); if (h0 === "guam" || h0 === "pq") window.__vote.setDest(h0); }
 
 const firebaseConfig = {
   apiKey: "AIzaSyDa127a0AG4StuWUbl5IVvbD1ZJNzQaXsc",
@@ -442,15 +657,17 @@ const SDK = "https://www.gstatic.com/firebasejs/13.4.0";
 try {
   const { initializeApp } = await import(`${SDK}/firebase-app.js`);
   const { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } = await import(`${SDK}/firebase-firestore.js`);
-  const db = getFirestore(initializeApp(firebaseConfig, "guam2027"));
-  const ref = doc(db, "familyTrip", new URLSearchParams(location.search).get("doc") === "test" ? "guam2027test" : "guam2027");
-  saveFn = (nm, v, r) => setDoc(ref, { votes: { [nm]: { v, r, at: serverTimestamp() } }, last: nm }, { merge: true });
-  onSnapshot(ref, (snap) => {
-    votes = (snap.exists() && snap.data().votes) || {}; ready = true; $("#live").hidden = false; render(); upd();
-  }, (e) => { console.error(e); $("#cmtList").innerHTML = '<div class="empty">투표 정보를 불러오지 못했어요. 새로고침해 주세요.</div>'; });
+  const db = getFirestore(initializeApp(firebaseConfig, "trip2027"));
+  for (const k of ["guam", "pq"]) {
+    const id = testMode ? "guam2027test" : window.__D[k].doc;
+    const ref = doc(db, "familyTrip", id);
+    saveFns[k] = (nm, v, r) => setDoc(ref, { votes: { [nm]: { v, r, at: serverTimestamp() } }, last: nm }, { merge: true });
+    onSnapshot(ref, (snap) => { all[k] = (snap.exists() && snap.data().votes) || {}; readyMap[k] = true; render(); upd(); },
+      (e) => { console.error(e); if (dest === k) $("#cmtList").innerHTML = '<div class="empty">투표 정보를 불러오지 못했어요. 새로고침해 주세요.</div>'; });
+  }
 } catch (e) { console.error(e); $("#cmtList").innerHTML = '<div class="empty">투표 정보를 불러오지 못했어요. 새로고침해 주세요.</div>'; }
-render();
 </script>
+<script>window.__route();</script>
 
 <script>
 (function () {

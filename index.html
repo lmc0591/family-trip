@@ -72,7 +72,20 @@
   .tag { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
   .day-h h3 { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
   .tl { list-style: none; }
-  .tl li { display: grid; grid-template-columns: 14px 50px 1fr; align-items: start; gap: 6px; padding: 7px 0; font-size: 14.5px; line-height: 1.45; }
+  .tl li { display: grid; grid-template-columns: 14px 50px 1fr 34px; align-items: start; gap: 6px; padding: 7px 0; font-size: 14.5px; line-height: 1.45; }
+  .pb { width: 32px; height: 28px; border-radius: 10px; background: #eef7f8; border: 1px solid #d3e7ea; font-size: 15px; line-height: 1; display: grid; place-items: center; margin-top: -2px; transition: background .2s, transform .15s; }
+  .pb:active { transform: scale(.92); }
+  .pb.on { background: var(--ink); border-color: var(--ink); color: #fff; font-size: 13px; font-weight: 900; }
+  .tl li.ph { display: block; padding: 2px 0 10px 20px; }
+  .tl li.ph::before { display: none; }
+  .phbox { border-radius: 16px; overflow: hidden; background: #f3f8f9; border: 1px solid var(--line); animation: fadeUp .3s ease; }
+  .phimgs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
+  .phimgs img { display: block; width: 100%; height: 190px; object-fit: cover; background: #dfeef1; }
+  .phcap { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 11px; font-size: 13px; }
+  .phcap b { font-weight: 800; }
+  .phcap .cl { flex: none; font-size: 11.5px; font-weight: 800; color: #b45309; background: #fff7e6; padding: 3px 8px; border-radius: 999px; }
+  .phcr { padding: 0 11px 8px; font-size: 10.5px; color: var(--sub); }
+  .phcr a { color: inherit; }
   .tl li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--dot, var(--pri)); }
   .tl time { font-weight: 800; font-variant-numeric: tabular-nums; }
   .tl .ch { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: #eef2ff; color: #4f46e5; margin-right: 3px; vertical-align: 1px; }
@@ -288,14 +301,54 @@
 
   /* ---------- 일정 ---------- */
   var DAYS = [
-    { t: "DAY 1 · 3/12(금)", h: "도착 · 라운지 · ABC스토어", dot: "#0f9488", c: "d1", items: [["09:50", "인천 출발 (KE415 · 기내식)"], ["15:05", "괌 도착 · 한인 밴 타고 호텔 체크인"], ["17:00", "클럽 라운지 해피아워 (저녁 세미뷔페·주류)"], ["18:00", "ABC스토어 쇼핑 구경 (호텔 앞 · 밤 10시 마감)"], ["19:00", "<span class=ch>택1</span>호텔 수영장 물놀이 / 투몬 비치 산책"]] },
-    { t: "DAY 2 · 3/13(토)", h: "호캉스 · 셔틀 & K마트 쇼핑", dot: "#e2563f", c: "d2", items: [["08:00", "라세느 조식 뷔페"], ["10:00", "<span class=ch>택1</span>호텔 수영장 / 돈키호테 무료 셔틀(갈 때 30분·올 때 12분)"], ["14:00", "클럽 라운지 애프터눈 티"], ["15:00", "투몬 비치 물놀이"], ["17:00", "클럽 라운지 해피아워 (저녁 식사 · 19시 마감)"], ["18:30", "K마트 (택시 2대 · 피자·과자·생필품)"], ["20:30", "다같이 야식 (K마트에서 산 것) & 산책 자유"]] },
-    { t: "DAY 3 · 3/14(일)", h: "시내 투어 · 쇼핑 · 일요일 야시장", dot: "#d97706", c: "d3", items: [["08:00", "라세느 조식 뷔페"], ["09:30", "<span class=ch>택1</span>호텔 수영장 / 프란시스 베이크하우스(도보 4분)"], ["12:00", "체크아웃 & 벨데스크 캐리어 무료 보관"], ["12:30", "한인 밴 출발 (2시간 코스)"], ["12:50", "스페인 광장 (또는 사랑의 절벽 · 추후 택1)"], ["13:30", "에메랄드 밸리"], ["14:30", "마이크로네시아 몰 하차 (판다 익스프레스 점심 · 로스 쇼핑)"], ["17:30", "택시 2대로 투몬 시내 이동 (더 플라자 · 두짓 플레이스 · JP 슈퍼스토어)"], ["18:30", "일요일 야시장(투몬 샌즈 플라자, ~21시) 구경 & 저녁"], ["21:00", "ABC스토어 음료·간식 구매 (밤 10시 마감)"], ["21:30", "호텔 로비 복귀 · 짐 찾기 & 로비 휴식"], ["23:30", "한인 밴 타고 공항 이동 (사전 예약)"]] },
-    { t: "DAY 4 · 3/15(월)", h: "새벽 귀국", dot: "#4f46e5", c: "d4", items: [["02:40", "괌 출발 (KE418)"], ["06:30", "인천국제공항 도착"]] }
+    { t: "DAY 1 · 3/12(금)", h: "도착 · 라운지 · ABC스토어", dot: "#0f9488", c: "d1", items: [["09:50", "인천 출발 (KE415 · 기내식)", "ke"], ["15:05", "괌 도착 · 한인 밴 타고 호텔 체크인", "gum"], ["17:00", "클럽 라운지 해피아워 (저녁 세미뷔페·주류)", "lounge"], ["18:00", "ABC스토어 쇼핑 구경 (호텔 앞 · 밤 10시 마감)", "abc"], ["19:00", "<span class=ch>택1</span>호텔 수영장 물놀이 / 투몬 비치 산책", "beach"]] },
+    { t: "DAY 2 · 3/13(토)", h: "호캉스 · 셔틀 & K마트 쇼핑", dot: "#e2563f", c: "d2", items: [["08:00", "라세느 조식 뷔페", "buffet"], ["10:00", "<span class=ch>택1</span>호텔 수영장 / 돈키호테 무료 셔틀(갈 때 30분·올 때 12분)", "pool"], ["14:00", "클럽 라운지 애프터눈 티", "tea"], ["15:00", "투몬 비치 물놀이", "beach"], ["17:00", "클럽 라운지 해피아워 (저녁 식사 · 19시 마감)", "lounge"], ["18:30", "K마트 (택시 2대 · 피자·과자·생필품)", "kmart"], ["20:30", "다같이 야식 (K마트에서 산 것) & 산책 자유", "pizza"]] },
+    { t: "DAY 3 · 3/14(일)", h: "시내 투어 · 쇼핑 · 일요일 야시장", dot: "#d97706", c: "d3", items: [["08:00", "라세느 조식 뷔페", "buffet"], ["09:30", "<span class=ch>택1</span>호텔 수영장 / 프란시스 베이크하우스(도보 4분)", "bakery"], ["12:00", "체크아웃 & 벨데스크 캐리어 무료 보관", "bell"], ["12:30", "한인 밴 출발 (2시간 코스)", "van"], ["12:50", "스페인 광장 (또는 사랑의 절벽 · 추후 택1)", "spain+lovers"], ["13:30", "에메랄드 밸리", "emerald"], ["14:30", "마이크로네시아 몰 하차 (판다 익스프레스 점심 · 로스 쇼핑)", "mmall"], ["17:30", "택시 2대로 투몬 시내 이동 (더 플라자 · 두짓 플레이스 · JP 슈퍼스토어)", "jp"], ["18:30", "일요일 야시장(투몬 샌즈 플라자, ~21시) 구경 & 저녁", "night"], ["21:00", "ABC스토어 음료·간식 구매 (밤 10시 마감)", "abc"], ["21:30", "호텔 로비 복귀 · 짐 찾기 & 로비 휴식", "hotel"], ["23:30", "한인 밴 타고 공항 이동 (사전 예약)", "gum"]] },
+    { t: "DAY 4 · 3/15(월)", h: "새벽 귀국", dot: "#4f46e5", c: "d4", items: [["02:40", "괌 출발 (KE418)", "ke"], ["06:30", "인천국제공항 도착", "icn"]] }
   ];
+  var C = "https://commons.wikimedia.org/wiki/File:";
+  var PH = {
+    ke: ["img/ke.jpg", "대한항공 여객기 (KE415 / KE418 직항)", "Korean_Air_Boeing_777-200_Vancouver.JPG"],
+    gum: ["img/gum.jpg", "괌 국제공항 (A.B. 원팻 공항)", "Antonio_B._Won_Pat_International_Airport_overview.jpg"],
+    lounge: ["img/lounge.jpg", "호텔 클럽 라운지 (참고 사진)", "Lounge_InterContinental_Singapore.jpg"],
+    abc: ["img/abc.jpg", "괌 ABC스토어", "ABC_Store_Guam.jpg"],
+    beach: ["img/beach.jpg", "투몬 비치", "Tumon_Beach,_Guam.jpg"],
+    buffet: ["img/buffet.jpg", "호텔 조식 뷔페 (참고 사진)", "Breakfast_Buffet.jpg"],
+    pool: ["img/pool.jpg", "호텔 수영장 (참고 사진)", "Hotel%27s_pool_(161281145).jpg"],
+    tea: ["img/tea.jpg", "애프터눈 티 (참고 사진)", "A_3-tiered_afternoon_tea_tray_in_Minneapolis,_MN,_USA.jpg"],
+    kmart: ["img/kmart.jpg", "괌 K마트", "Kmart_in_Guam_(49255617892).jpg"],
+    pizza: ["img/pizza.jpg", "피자로 다같이 야식 (참고 사진)", "White_slice_and_supreme_slice.jpg"],
+    bakery: ["img/bakery.jpg", "갓 구운 크루아상 (참고 사진)", "Le_Croissant_French_Bakery_-_November_2023_-_Sarah_Stierch_07.jpg"],
+    bell: ["img/bell.jpg", "벨데스크 캐리어 보관 (참고 사진)", "Luggage_bell_carts_in_Taipei_March_2024.jpg"],
+    van: ["img/van.jpg", "한인 밴 (현대 스타렉스 · 참고 사진)", "2018_Hyundai_Starex_Facelift_(1).jpg"],
+    spain: ["img/spain.jpg", "스페인 광장", "Plaza_de_Espana_-_Hagatna,_Guam.jpg"],
+    lovers: ["img/lovers.jpg", "사랑의 절벽", "Sailboat_with_Two_Lovers_Point_in_Tumon_Bay,_Guam.jpg"],
+    emerald: ["img/emerald.svg", "에메랄드 밸리 (일러스트)", null],
+    mmall: ["img/mmall.jpg", "마이크로네시아 몰", "Micronesia_Mall1.JPG"],
+    jp: ["img/jp.jpg", "투몬 시내 · JP 슈퍼스토어", "JP_Superstore.JPG"],
+    night: ["img/night.jpg", "야시장 분위기 (참고 사진)", "Night_in_Public_Market_food_stalls_04.jpg"],
+    hotel: ["guam-hero.png", "호텔 로비에서 쉬어가기", null],
+    icn: ["img/icn.jpg", "인천공항 2터미널", "Q31178924_ICN_Terminal_2_01.jpg"]
+  };
+  function phHtml(key) {
+    var caps = [], cr = [];
+    var imgs = key.split("+").map(function (k) {
+      var p = PH[k]; caps.push(p[1]);
+      if (p[2]) cr.push('<a href="' + C + p[2] + '" target="_blank" rel="noopener">' + p[1].replace(/ \(.*\)$/, "") + "</a>");
+      return '<img src="' + p[0] + '" alt="' + p[1] + '" />';
+    }).join("");
+    return '<li class="ph"><div class="phbox"><div class="phimgs">' + imgs + '</div><div class="phcap"><b>' + caps.join(" / ") + '</b><span class="cl">📷 다시 누르면 닫혀요</span></div>' +
+      (cr.length ? '<div class="phcr">사진: Wikimedia Commons · ' + cr.join(", ") + "</div>" : "") + "</div></li>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".pb"); if (!b) return;
+    var li = b.closest("li"), nx = li.nextElementSibling;
+    if (nx && nx.classList.contains("ph")) { nx.remove(); b.classList.remove("on"); b.textContent = "📷"; b.setAttribute("aria-expanded", "false"); return; }
+    li.insertAdjacentHTML("afterend", phHtml(b.dataset.ph)); b.classList.add("on"); b.textContent = "✕"; b.setAttribute("aria-expanded", "true");
+  });
   var ARC = '<a class="arcade reveal" href="https://lmc0591.github.io/MC_Arcade/" target="_blank" rel="noopener"><div class="joy">🕹️</div><div><b>일정 보다 지루하면? 잠깐 쉬어가요!</b><span>가족오락실에서 한 판 하고 다시 와요</span></div><div class="go"><small>OPEN</small>오락실 ▶</div></a>';
   $("#days").innerHTML = DAYS.map(function (d, i) {
-    return '<section class="card day reveal"><div class="day-h"><span class="tag ' + d.c + '">' + d.t + "</span><h3>" + d.h + '</h3></div><ul class="tl" style="--dot:' + d.dot + '">' + d.items.map(function (it) { return "<li><time>" + it[0] + "</time><span>" + it[1] + "</span></li>"; }).join("") + "</ul></section>" + (i === 1 ? ARC : "");
+    return '<section class="card day reveal"><div class="day-h"><span class="tag ' + d.c + '">' + d.t + "</span><h3>" + d.h + '</h3></div><ul class="tl" style="--dot:' + d.dot + '">' + d.items.map(function (it) { return "<li><time>" + it[0] + "</time><span>" + it[1] + '</span><button type="button" class="pb" data-ph="' + it[2] + '" aria-expanded="false" aria-label="사진 보기">📷</button></li>'; }).join("") + "</ul></section>" + (i === 1 ? ARC : "");
   }).join("");
 
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });

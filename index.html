@@ -86,6 +86,7 @@
   .phcap .cl { flex: none; font-size: 11.5px; font-weight: 800; color: #b45309; background: #fff7e6; padding: 3px 8px; border-radius: 999px; }
   .phcr { padding: 0 11px 8px; font-size: 10.5px; color: var(--sub); }
   .phcr a { color: inherit; }
+  .phmap { display: block; margin: 0 11px 10px; padding: 11px; border-radius: 12px; background: #fff; border: 1.5px solid #a7e3dc; color: var(--pri); font-weight: 900; font-size: 14px; text-align: center; text-decoration: none; }
   .tl li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--dot, var(--pri)); }
   .tl time { font-weight: 800; font-variant-numeric: tabular-nums; }
   .tl .ch { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: #eef2ff; color: #4f46e5; margin-right: 3px; vertical-align: 1px; }
@@ -323,7 +324,7 @@
     van: ["img/van.jpg", "한인 밴 (현대 스타렉스 · 참고 사진)", "2018_Hyundai_Starex_Facelift_(1).jpg"],
     spain: ["img/spain.jpg", "스페인 광장", "Plaza_de_Espana_-_Hagatna,_Guam.jpg"],
     lovers: ["img/lovers.jpg", "사랑의 절벽", "Sailboat_with_Two_Lovers_Point_in_Tumon_Bay,_Guam.jpg"],
-    emerald: ["img/emerald.svg", "에메랄드 밸리 (일러스트)", null],
+    emerald: ["img/emerald.svg", "에메랄드 밸리 (일러스트)", null, "https://www.google.com/maps/search/?api=1&query=Emerald+Valley+Guam"],
     mmall: ["img/mmall.jpg", "마이크로네시아 몰", "Micronesia_Mall1.JPG"],
     jp: ["img/jp.jpg", "투몬 시내 · JP 슈퍼스토어", "JP_Superstore.JPG"],
     night: ["img/night.jpg", "야시장 분위기 (참고 사진)", "Night_in_Public_Market_food_stalls_04.jpg"],
@@ -331,13 +332,14 @@
     icn: ["img/icn.jpg", "인천공항 2터미널", "Q31178924_ICN_Terminal_2_01.jpg"]
   };
   function phHtml(key) {
-    var caps = [], cr = [];
+    var caps = [], cr = [], maps = "";
     var imgs = key.split("+").map(function (k) {
       var p = PH[k]; caps.push(p[1]);
+      if (p[3]) maps += '<a class="phmap" href="' + p[3] + '" target="_blank" rel="noopener">📍 구글 지도에서 실제 사진 보기 ›</a>';
       if (p[2]) cr.push('<a href="' + C + p[2] + '" target="_blank" rel="noopener">' + p[1].replace(/ \(.*\)$/, "") + "</a>");
       return '<img src="' + p[0] + '" alt="' + p[1] + '" />';
     }).join("");
-    return '<li class="ph"><div class="phbox"><div class="phimgs">' + imgs + '</div><div class="phcap"><b>' + caps.join(" / ") + '</b><span class="cl">📷 다시 누르면 닫혀요</span></div>' +
+    return '<li class="ph"><div class="phbox"><div class="phimgs">' + imgs + '</div><div class="phcap"><b>' + caps.join(" / ") + '</b><span class="cl">📷 다시 누르면 닫혀요</span></div>' + maps +
       (cr.length ? '<div class="phcr">사진: Wikimedia Commons · ' + cr.join(", ") + "</div>" : "") + "</div></li>";
   }
   document.addEventListener("click", function (e) {

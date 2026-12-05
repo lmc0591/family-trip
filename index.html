@@ -83,6 +83,16 @@
   .vote .bar i { display: block; height: 100%; transition: width .6s ease; }
   .vote .bar .y { background: var(--yes); } .vote .bar .n { background: var(--no); }
   .seats { display: flex; gap: 6px; margin: 10px 0 4px; }
+  .sw { flex: 1; max-width: 56px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .sw .seat { width: 100%; max-width: 46px; }
+  .sw .sn { font-size: 11.5px; font-weight: 800; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sw .sn.e { color: #b8c6cc; font-weight: 600; }
+  .voters { margin-top: 12px; display: grid; gap: 6px; }
+  .vrow { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; }
+  .vrow > b { flex: none; padding: 2px 8px; border-radius: 8px; font-size: 12px; }
+  .vrow.y > b { background: #d1fae5; color: #047857; } .vrow.n > b { background: #fee2e2; color: #b91c1c; }
+  .vchip { display: inline-block; margin: 0 4px 4px 0; padding: 2px 9px; border-radius: 999px; background: #f1f5f7; font-weight: 700; }
+  .vchip small { color: var(--sub); font-weight: 600; margin-left: 4px; font-size: 11px; }
   .seat { flex: 1; aspect-ratio: 1; max-width: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: #f1f5f7; border: 2px dashed #cbd5dc; transition: transform .3s; }
   .seat.y { background: #d1fae5; border: 2px solid var(--yes); } .seat.n { background: #fee2e2; border: 2px solid var(--no); }
   .seat.pop { animation: pop .5s ease; } @keyframes pop { 40% { transform: scale(1.3); } }
@@ -230,7 +240,8 @@
     <p class="sec-sub">어른 6명만 투표해요 (아이들은 제외). 반대라면 이유를 꼭 남겨 주세요. 다음 안을 만들 때 그대로 반영할게요.</p>
     <div class="seats" id="seats"></div>
     <div class="bar"><i class="y" id="barY"></i><i class="n" id="barN"></i></div>
-    <div class="cnt"><span>찬성 <b class="y" id="cY">0</b> · 반대 <b class="n" id="cN">0</b></span><span id="cLeft">6명 중 0명 투표</span></div>
+    <div class="cnt" id="cntRow"><span>찬성 <b class="y" id="cY">0</b> · 반대 <b class="n" id="cN">0</b></span><span id="cLeft">6명 중 0명 투표</span></div>
+    <div class="voters" id="voters"></div>
 
     <div class="field"><label for="nm">이름 <span class="req">필수</span></label><input id="nm" maxlength="10" placeholder="예) 큰아빠, 엄마, 이모" autocomplete="off" /></div>
     <div class="vbtns"><button class="vb yes" data-v="yes" type="button">👍 찬성</button><button class="vb no" data-v="no" type="button">✋ 반대</button></div>
@@ -328,7 +339,9 @@ function render(popName) {
   $("#cY").textContent = y.length; $("#cN").textContent = n.length; $("#cLeft").textContent = `${TOTAL}명 중 ${names.length}명 투표`;
   $("#barY").style.width = (y.length / TOTAL * 100) + "%"; $("#barN").style.width = (n.length / TOTAL * 100) + "%";
   const seats = names.sort((a, b) => tms(votes[a].at) - tms(votes[b].at));
-  let h = ""; for (let i = 0; i < TOTAL; i++) { const nm = seats[i]; h += nm ? `<div class="seat ${votes[nm].v === "yes" ? "y" : "n"}${nm === popName ? " pop" : ""}" title="${esc(nm)}">${votes[nm].v === "yes" ? "👍" : "✋"}</div>` : '<div class="seat">·</div>'; }
+  let h = ""; for (let i = 0; i < TOTAL; i++) { const nm = seats[i]; h += nm ? `<div class="sw"><div class="seat ${votes[nm].v === "yes" ? "y" : "n"}${nm === popName ? " pop" : ""}" title="${esc(nm)}">${votes[nm].v === "yes" ? "👍" : "✋"}</div><span class="sn">${esc(nm)}</span></div>` : '<div class="sw"><div class="seat">·</div><span class="sn e">대기</span></div>'; }
+  const chips = (arr) => arr.map((k) => `<span class="vchip">${esc(k)}<small>${ago(tms(votes[k].at))}</small></span>`).join("");
+  $("#voters").innerHTML = (y.length ? `<div class="vrow y"><b>👍 찬성</b><div>${chips(y)}</div></div>` : "") + (n.length ? `<div class="vrow n"><b>✋ 반대</b><div>${chips(n)}</div></div>` : "");
   $("#seats").innerHTML = h;
   const list = n.sort((a, b) => tms(votes[b].at) - tms(votes[a].at));
   $("#cmtN").textContent = list.length;

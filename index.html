@@ -110,6 +110,8 @@
   .vchip small { color: var(--sub); font-weight: 600; margin-left: 4px; font-size: 11px; }
   .seat { flex: 1; aspect-ratio: 1; max-width: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: #f1f5f7; border: 2px dashed #cbd5dc; transition: transform .3s; }
   .seat.y { background: #d1fae5; border: 2px solid var(--yes); } .seat.n { background: #fee2e2; border: 2px solid var(--no); }
+  .seat.o { background: #f1f5f7; border: 2px solid #cbd5dc; opacity: .75; font-size: 16px; }
+  .sn.o { color: var(--sub); }
   .seat.pop { animation: pop .5s ease; } @keyframes pop { 40% { transform: scale(1.3); } }
   .cnt { display: flex; justify-content: space-between; font-size: 13px; color: var(--sub); font-weight: 700; }
   .cnt b.y { color: var(--yes); } .cnt b.n { color: var(--no); }
@@ -322,7 +324,7 @@
 
     <section class="card vote reveal" id="vote">
       <h2 class="sec-title"><span id="voteTitle">🗳️ 이 일정, 어때요?</span> <span class="live" id="live" hidden><i></i>실시간</span></h2>
-      <p class="sec-sub">어른 6명만 투표해요 (아이들은 제외). 괌·푸꾸옥 각각 따로 투표해요. 반대라면 이유를 꼭 남겨 주세요.</p>
+      <p class="sec-sub">어른 6명만 투표해요 (아이들은 제외). <b>한 사람당 한 표</b>예요. 괌이나 푸꾸옥 중 한 곳에만, 찬성이나 반대 중 하나만 할 수 있어요. 반대라면 이유를 꼭 남겨 주세요.</p>
       <div class="seats" id="seats"></div>
       <div class="bar"><i class="y" id="barY"></i><i class="n" id="barN"></i></div>
       <div class="cnt"><span>찬성 <b class="y" id="cY">0</b> · 반대 <b class="n" id="cN">0</b></span><span id="cLeft">6명 중 0명 투표</span></div>
@@ -584,7 +586,10 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const TOTAL = 6, MYKEY = "guam2027_myname";
 const testMode = new URLSearchParams(location.search).get("doc") === "test";
-const all = { guam: {}, pq: {} }, readyMap = { guam: false, pq: false }, saveFns = {};
+const NM = { guam: "🌴 괌", pq: "🌅 푸꾸옥" };
+let raw = {}, ready = false, saveFn = null;
+const all = { guam: {}, pq: {} }, readyMap = { guam: false, pq: false };
+function split() { all.guam = {}; all.pq = {}; for (const n in raw) { const d = raw[n].d === "pq" ? "pq" : "guam"; all[d][n] = raw[n]; } readyMap.guam = readyMap.pq = ready; }
 let dest = null, pick = null;
 
 function tms(x) { return x && x.toMillis ? x.toMillis() : (typeof x === "number" ? x : Date.now()); }
@@ -592,7 +597,7 @@ function ago(t) { const m = Math.round((Date.now() - t) / 60000); return m < 1 ?
 function summary(k) {
   const v = all[k], ns = Object.keys(v); if (!readyMap[k]) return "불러오는 중…";
   const y = ns.filter((n) => v[n].v === "yes").length, n = ns.length - y;
-  return `👍 ${y} · ✋ ${n} · ${TOTAL}명 중 ${ns.length}명`;
+  return `👍 ${y} · ✋ ${n} (${ns.length}명 선택)`;
 }
 function renderSummaries() { const g = $("#vsG"), p = $("#vsP"); if (g) g.textContent = summary("guam"); if (p) p.textContent = summary("pq"); }
 function render(popName) {
@@ -601,10 +606,14 @@ function render(popName) {
   const votes = all[dest];
   $("#live").hidden = !readyMap[dest];
   const names = Object.keys(votes), y = names.filter((n) => votes[n].v === "yes"), n = names.filter((k) => votes[k].v === "no");
-  $("#cY").textContent = y.length; $("#cN").textContent = n.length; $("#cLeft").textContent = `${TOTAL}명 중 ${names.length}명 투표`;
+  const totalN = Object.keys(raw).length, other = dest === "guam" ? "pq" : "guam", oN = Object.keys(all[other]).length;
+  $("#cY").textContent = y.length; $("#cN").textContent = n.length; $("#cLeft").textContent = `${TOTAL}명 중 ${totalN}명 투표` + (oN ? ` · ${NM[other]} ${oN}명` : "");
   $("#barY").style.width = (y.length / TOTAL * 100) + "%"; $("#barN").style.width = (n.length / TOTAL * 100) + "%";
-  const seats = names.slice().sort((a, b) => tms(votes[a].at) - tms(votes[b].at));
-  let h = ""; for (let i = 0; i < TOTAL; i++) { const nm = seats[i]; h += nm ? `<div class="sw"><div class="seat ${votes[nm].v === "yes" ? "y" : "n"}${nm === popName ? " pop" : ""}" title="${esc(nm)}">${votes[nm].v === "yes" ? "👍" : "✋"}</div><span class="sn">${esc(nm)}</span></div>` : '<div class="sw"><div class="seat">·</div><span class="sn e">대기</span></div>'; }
+  const seats = Object.keys(raw).sort((a, b) => (votes[a] ? 0 : 1) - (votes[b] ? 0 : 1) || tms(raw[a].at) - tms(raw[b].at));
+  let h = ""; for (let i = 0; i < TOTAL; i++) { const nm = seats[i]; if (!nm) { h += '<div class="sw"><div class="seat">·</div><span class="sn e">대기</span></div>'; continue; }
+    const r = raw[nm], here = !!votes[nm];
+    h += here ? `<div class="sw"><div class="seat ${r.v === "yes" ? "y" : "n"}${nm === popName ? " pop" : ""}" title="${esc(nm)}">${r.v === "yes" ? "👍" : "✋"}</div><span class="sn">${esc(nm)}</span></div>`
+      : `<div class="sw"><div class="seat o" title="${esc(nm)} · ${NM[other]} ${r.v === "yes" ? "찬성" : "반대"}">${NM[other].slice(0, 2)}</div><span class="sn o">${esc(nm)}</span></div>`; }
   $("#seats").innerHTML = h;
   const chips = (arr) => arr.map((k) => `<span class="vchip">${esc(k)}<small>${ago(tms(votes[k].at))}</small></span>`).join("");
   $("#voters").innerHTML = (y.length ? `<div class="vrow y"><b>👍 찬성</b><div>${chips(y)}</div></div>` : "") + (n.length ? `<div class="vrow n"><b>✋ 반대</b><div>${chips(n)}</div></div>` : "");
@@ -612,7 +621,9 @@ function render(popName) {
   $("#cmtN").textContent = list.length;
   $("#cmtList").innerHTML = !readyMap[dest] ? '<div class="empty">불러오는 중…</div>' : list.length ? list.map((k) => `<div class="cmt"><div class="av">${esc(k.slice(0, 1))}</div><div><div class="who">${esc(k)}<small>${ago(tms(votes[k].at))}</small></div><p>${esc(votes[k].r)}</p></div></div>`).join("") : '<div class="empty">아직 반대 의견이 없어요.</div>';
   const me = localStorage.getItem(MYKEY);
-  if (me && votes[me]) { $("#mine").hidden = false; $("#mine").textContent = `${me}님은 이 일정에 ${votes[me].v === "yes" ? "👍 찬성" : "✋ 반대"}으로 투표했어요. 같은 이름으로 다시 투표하면 바뀌어요.`; } else $("#mine").hidden = true;
+  if (me && raw[me]) { const r = raw[me], d = r.d === "pq" ? "pq" : "guam", vv = r.v === "yes" ? "👍 찬성" : "✋ 반대"; $("#mine").hidden = false;
+    $("#mine").textContent = d === dest ? `${me}님은 이 일정에 ${r.v === "yes" ? "👍 찬성으로" : "✋ 반대로"} 투표했어요. 같은 이름으로 다시 투표하면 바뀌어요.`
+      : `${me}님은 이미 ${NM[d]}에 ${vv}했어요. 한 사람당 한 표라서, 여기서 투표하면 ${NM[d]} 투표는 취소되고 이쪽으로 옮겨져요.`; } else $("#mine").hidden = true;
 }
 function valid() { const nm = $("#nm").value.trim(); if (!dest || !readyMap[dest] || !nm || !pick) return false; if (pick === "no" && $("#rs").value.trim().length < 5) return false; return true; }
 function upd() { $("#submit").disabled = !valid(); if (pick === "no" && $("#rs").value.trim().length >= 5) $("#err").classList.remove("show"); }
@@ -629,11 +640,13 @@ $("#submit").addEventListener("click", async () => {
   if (!valid()) { if (pick === "no") $("#err").classList.add("show"); return; }
   const nm = $("#nm").value.trim().replace(/[.`\[\]*\/~]/g, "");
   if (!nm) return toast("이름을 다시 적어 주세요");
-  const votes = all[dest];
-  if (!votes[nm] && Object.keys(votes).length >= TOTAL) return toast(`이미 ${TOTAL}명이 모두 투표했어요. 이름을 확인해 주세요.`);
+  if (!raw[nm] && Object.keys(raw).length >= TOTAL) return toast(`이미 ${TOTAL}명이 모두 투표했어요. 이름을 확인해 주세요.`);
+  const prev = raw[nm], prevD = prev && (prev.d === "pq" ? "pq" : "guam");
+  if (prev && prevD !== dest && !confirm(`${nm}님은 이미 ${NM[prevD]}에 ${prev.v === "yes" ? "찬성" : "반대"}했어요.
+한 사람당 한 표예요. ${NM[prevD]} 투표를 취소하고 ${NM[dest]}로 옮길까요?`)) return;
   const btn = $("#submit"); btn.disabled = true; btn.textContent = "저장 중…";
   try {
-    await saveFns[dest](nm, pick, pick === "no" ? $("#rs").value.trim() : "");
+    await saveFn(nm, dest, pick, pick === "no" ? $("#rs").value.trim() : "");
     localStorage.setItem(MYKEY, nm);
     $("#done").textContent = pick === "yes" ? "찬성 고마워요! 🌴" : "의견 고마워요. 아래에 올라갔어요.";
     $("#done").classList.add("show"); if (pick === "no") $("#rs").value = "";
@@ -658,13 +671,10 @@ try {
   const { initializeApp } = await import(`${SDK}/firebase-app.js`);
   const { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } = await import(`${SDK}/firebase-firestore.js`);
   const db = getFirestore(initializeApp(firebaseConfig, "trip2027"));
-  for (const k of ["guam", "pq"]) {
-    const id = testMode ? "guam2027test" : window.__D[k].doc;
-    const ref = doc(db, "familyTrip", id);
-    saveFns[k] = (nm, v, r) => setDoc(ref, { votes: { [nm]: { v, r, at: serverTimestamp() } }, last: nm }, { merge: true });
-    onSnapshot(ref, (snap) => { all[k] = (snap.exists() && snap.data().votes) || {}; readyMap[k] = true; render(); upd(); },
-      (e) => { console.error(e); if (dest === k) $("#cmtList").innerHTML = '<div class="empty">투표 정보를 불러오지 못했어요. 새로고침해 주세요.</div>'; });
-  }
+  const ref = doc(db, "familyTrip", testMode ? "trip2027test" : "trip2027");
+  saveFn = (nm, d, v, r) => setDoc(ref, { votes: { [nm]: { d, v, r, at: serverTimestamp() } }, last: nm }, { merge: true });
+  onSnapshot(ref, (snap) => { raw = (snap.exists() && snap.data().votes) || {}; ready = true; split(); render(); upd(); },
+    (e) => { console.error(e); $("#cmtList").innerHTML = '<div class="empty">투표 정보를 불러오지 못했어요. 새로고침해 주세요.</div>'; });
 } catch (e) { console.error(e); $("#cmtList").innerHTML = '<div class="empty">투표 정보를 불러오지 못했어요. 새로고침해 주세요.</div>'; }
 </script>
 <script>window.__route();</script>

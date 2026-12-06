@@ -252,6 +252,15 @@
   .leg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .lg { background: #fffaf6; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
   .lg small { font-size: 11.5px; color: var(--sub); font-weight: 700; } .lg b { display: block; font-size: 16px; font-weight: 900; margin: 2px 0; font-variant-numeric: tabular-nums; } .lg span { font-size: 12px; color: var(--sub); }
+  .inf { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .inf li { background: #fffaf6; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .inf li b { display: block; color: var(--ink); font-size: 14.5px; font-weight: 900; margin-bottom: 2px; }
+  .inf li b small { font-size: 12px; font-weight: 800; color: var(--pri); margin-left: 4px; }
+  .mv { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+  .mv td { padding: 8px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+  .mv td:last-child { text-align: right; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .mv small { display: block; font-weight: 600; color: var(--sub); font-size: 11.5px; }
+  .phmap { display: block; margin: 0 11px 8px; padding: 9px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); text-decoration: none; }
   .hotel2 { display: flex; gap: 12px; align-items: center; margin-top: 8px; background: #fffaf6; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; }
   .hotel2 img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; }
   .hotel2 b { display: block; font-size: 14.5px; font-weight: 900; } .hotel2 small { font-size: 12px; color: var(--sub); line-height: 1.5; }
@@ -295,7 +304,7 @@
     <p class="lead">3/12(금) ~ 3/15(월) · 2박 4일 · 10명<br />두 곳 중 하나를 눌러 일정을 보고, 마음에 들면 찬성 · 아니면 반대에 이유를 남겨 주세요.</p>
     <div class="dest">
       <button type="button" class="dc g" data-go="guam"><img src="guam-hero.png" alt="" /><span class="vs">미국령 · 직항 4시간 반</span><span class="go">일정 보기 ›</span><div class="b"><div class="fl">대한항공 · 롯데 호텔 괌 클럽룸</div><h2>🌴 괌</h2><div class="m">라운지 3종 포함 호캉스 + 시내·야시장<br />예상 총 8,332,970원 · 성인 1인당 약 139만원</div></div></button>
-      <button type="button" class="dc p" data-go="pq"><img src="img/pq_kiss2.jpg" alt="" /><span class="vs">베트남 섬 · 직항 6시간</span><span class="go">일정 보기 ›</span><div class="b"><div class="fl">선푸꾸옥항공 · 라 페스타 바이 힐튼</div><h2>🌅 푸꾸옥</h2><div class="m">선셋타운 노을 + 혼텀 케이블카·워터파크<br />예상 총 8,380,903원 · 성인 1인당 약 140만원</div></div></button>
+      <button type="button" class="dc p" data-go="pq"><img src="img/pq_sunset.jpg" alt="" /><span class="vs">베트남 섬 · 직항 6시간</span><span class="go">일정 보기 ›</span><div class="b"><div class="fl">썬푸꾸옥 직항 · 소나시 리조트</div><h2>🌅 푸꾸옥</h2><div class="m">라군풀·키즈클럽·불쇼 + 빈펄 사파리 VIP<br />예상 총 7,821,665원 · 성인 1인당 약 130만원</div></div></button>
     </div>
     <button type="button" class="cmpbtn" data-go="compare">⚖️ 두 곳 한눈에 비교하기</button>
     <div class="whyc">
@@ -312,13 +321,14 @@
 <!-- 2) 여행지 화면 -->
 <div id="destView" hidden>
   <header class="top" id="topG"><img class="hero-img" src="guam-hero.png" alt="2027.03 괌 10명 가족여행 · 3/12(금)~3/15(월) 2박 4일 · 대한항공 + 롯데 호텔 괌 클럽룸" /><div class="shine"></div><div class="fx"></div></header>
-  <header class="pqtop" id="topP" hidden><img src="img/pq_kiss2.jpg" alt="푸꾸옥 선셋타운 키스 브릿지 노을" /><div class="shine"></div><div class="fx"></div>
-    <div class="txt"><span class="pill">PHU QUOC FAMILY TRIP</span><h1>2027.03 푸꾸옥<br />10명 가족여행</h1><p>3/12(금) ~ 3/15(월) · 2박 4일 · 선푸꾸옥항공 + 라 페스타 바이 힐튼<br />성인 6명 · 아이 3명(만 11·9·6세) · 아기 1명(12개월)</p></div></header>
+  <header class="pqtop" id="topP" hidden><img src="img/pq_sunset.jpg" alt="푸꾸옥 롱비치 노을" /><div class="shine"></div><div class="fx"></div>
+    <div class="txt"><span class="pill">PHU QUOC FAMILY TRIP</span><h1>2027.03 푸꾸옥<br />10명 가족여행</h1><p>3/12(금) ~ 3/15(월) · 2박 4일 · 썬푸꾸옥 직항 + 소나시 리조트<br />성인 6명 · 아이 3명(만 11·9·6세) · 아기 1명(12개월)</p></div></header>
   <div class="shore" id="shore"></div>
   <main class="wrap">
     <div class="asof reveal"><div class="ic">📌</div><div><b>2026년 12월 5일, 지금 시점 기준 일정이에요</b><span id="asofSub"></span></div></div>
     <section class="card reveal" id="tripCard"></section>
     <section class="card reveal" id="moneyCard"></section>
+    <section class="card reveal" id="extraCard" hidden></section>
     <div id="days"></div>
     <p class="foot" id="foot"></p>
 
@@ -402,7 +412,7 @@
     night: ["img/night.jpg", "야시장 분위기 (참고 사진)", "Night_in_Public_Market_food_stalls_04.jpg"],
     hotel: ["guam-hero.png", "호텔 로비에서 쉬어가기", null],
     icn: ["img/icn.jpg", "인천공항 2터미널", "Q31178924_ICN_Terminal_2_01.jpg"],
-    pq_plane: ["img/pq_plane.jpg", "선푸꾸옥항공 여객기", "Sun_PhuQuoc_Airways_VN-A286_run_9G501_(Hong_Kong_International_Airport_to_Vietnam_Phu_Quoc_International_Airport)_31-05-2026.jpg"],
+    pq_plane: ["img/pq_plane.jpg", "썬푸꾸옥항공 여객기", "Sun_PhuQuoc_Airways_VN-A286_run_9G501_(Hong_Kong_International_Airport_to_Vietnam_Phu_Quoc_International_Airport)_31-05-2026.jpg"],
     pq_airport: ["img/pq_airport.jpg", "푸꾸옥 국제공항", "Phu_Quoc_International_Airport.JPG"],
     pq_lafesta: ["img/pq_lafesta.jpg", "라 페스타 바이 힐튼 (선셋타운)", "La-festa.jpg"],
     pq_kiss: ["img/pq_kiss.jpg", "키스 브릿지 노을", "Kiss_Bridge_at_sunset_Phu_Quoc_Island_Vietnam.jpg"],
@@ -416,24 +426,47 @@
     pq_dinh: ["img/pq_dinh.jpg", "진꺼우 사원", "Dinh_Cậu_Phú_Quốc.jpg"],
     pq_coast: ["img/pq_coast.jpg", "즈엉동 앞바다", "Hoạt_động_ven_biển_Phú_Quốc,_tỉnh_Kiên_Giang,_Việt_Nam.jpg"],
     pq_market: ["img/pq_market.jpg", "푸꾸옥 야시장 해산물", "Live_seafood_for_sale_in_Phu_Quoc_night_market_Vietnam.jpg"],
-    pq_massage: ["img/pq_massage.jpg", "발 마사지 (참고 사진)", "Foot_massage_at_a_spa.jpg"]
+    pq_massage: ["img/pq_massage.jpg", "마사지 (참고 사진)", "Foot_massage_at_a_spa.jpg"],
+    pq_resort: ["img/pq_resort.jpg", "바다 앞 리조트 (참고 사진)", "DZ6_3522_Seaside_resort_in_Klaeng_Kachet_Rayong_-_tiled_rooftops_and_palm_trees_surround_a_blue_lagoon_pool_with_the_Gulf_of_Thailand_stretching_to_the_horizon.jpg"],
+    pq_lagoon: ["img/pq_lagoon.jpg", "리조트 라군풀 (참고 사진)", "Resort_lagoon_pool_with_thatched_roofs,_Bali,_Indonesia_(DSC02593).jpg"],
+    pq_room: ["img/pq_room.jpg", "디럭스 트윈룸 (참고 사진)", "Deluxe_Room_-_Twin_beds.jpg"],
+    pq_pho: ["img/pq_pho.jpg", "쌀국수", "Beef_noodle_soup_(Phở_bò)_-_Pho_Hanoi_Authentic_2024-12-01.jpg"],
+    pq_banhxeo: ["img/pq_banhxeo.jpg", "반쎄오", "Bánh_xèo_with_pork_sausage_and_shrimp_served_with_various_garnishes.jpg"],
+    pq_bingsu: ["img/pq_bingsu.jpg", "생망고빙수 (참고 사진)", "Mango_bingsu_0a.jpg"],
+    pq_sunset: ["img/pq_sunset.jpg", "푸꾸옥 롱비치 노을", "Sunset_on_the_Long_Beach_in_Phu_Quoc_Island,_Vietnam,_5_March_2019.jpg"],
+    pq_icecream: ["img/pq_icecream.jpg", "푸꾸옥 야시장 롤 아이스크림", "Making_ice_cream_rolls_in_Phu_Quoc_night_market_Vietnam.jpg"],
+    pq_bbq: ["img/pq_bbq.jpg", "야시장 해산물 BBQ (참고 사진)", "DZ6_0930_Skewers_of_sizzling_street_food_glow_under_neon_lights_as_a_bustling_night_market_hums_in_the_background.jpg"],
+    pq_squid: ["img/pq_squid.jpg", "오징어튀김 (참고 사진)", "Fried_squid_ring_(23433014193).jpg"],
+    pq_van16: ["img/pq_van16.jpg", "16인승 전용 밴 (참고 사진)", "2006-2012_Ford_Transit_(VM)_LX_van_(2015-12-23)_01.jpg"],
+    pq_safari: ["img/pq_safari.jpg", "빈펄 사파리 푸꾸옥", "Vinpearl_Safari_Phú_Quốc.jpg"],
+    pq_giraffe: ["img/pq_giraffe.jpg", "기린 먹이주기 (참고 사진)", "Dubai_Safari_Park_-_Giraffes_at_the_feeding_platform.jpg"],
+    pq_comtam: ["img/pq_comtam.jpg", "베트남 거리 식당 밥 (참고 사진)", "Cơm_Tấm,_Da_Nang,_Vietnam.jpg"],
+    pq_mart: ["img/pq_mart.jpg", "베트남 마트 간식 (참고 사진)", "https://www.flickr.com/photos/14784969@N08/3201767890"],
+    pq_kids: ["img/pq_kids.jpg", "리조트 키즈클럽 (참고 사진)", "Kids_Club_at_Sheraton_Hui_Hin_-_panoramio.jpg"],
+    pq_fire: ["img/pq_fire.jpg", "해변 불쇼 (참고 사진)", "Koh_Mak,_Thailand,_Fire_dance,_Fire_show.jpg"],
+    pq_nem: ["img/pq_nem.jpg", "돼지고기 꼬치 (참고 사진)", "Nem_Nuong_2018-07-29.jpg"],
+    pq_cafe: ["img/pq_cafe.jpg", "초록 정원 카페 (참고 사진)", "Bamboo_Garden_Cafe,_2A_Hoa_Lư,_Hà_Nội_001.JPG"],
+    pq_ddsun: ["img/pq_ddsun.jpg", "푸꾸옥 바다 노을", "Sunset_at_Phu_Quoc.jpg"],
+    pq_friedrice: ["img/pq_friedrice.jpg", "해산물볶음밥 (참고 사진)", "Seafood_fried_rice_(23713561449).jpg"],
+    pq_raumuong: ["img/pq_raumuong.jpg", "모닝글로리 볶음", "Rau_muống_xào_tỏi.jpg"]
   };
-  function phHtml(key) {
+  function phHtml(key, mq, ml) {
     var caps = [], cr = [], maps = "";
+    if (mq) maps += '<a class="phmap" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mq) + '" target="_blank" rel="noopener">📍 구글 지도에서 ' + ml + " 보기 ›</a>";
     var imgs = key.split("+").map(function (k) {
       var p = PH[k]; caps.push(p[1]);
       if (p[3]) maps += '<a class="phmap" href="' + p[3] + '" target="_blank" rel="noopener">📍 구글 지도에서 실제 사진 보기 ›</a>';
-      if (p[2]) cr.push('<a href="' + C + p[2] + '" target="_blank" rel="noopener">' + p[1].replace(/ \(.*\)$/, "") + "</a>");
+      if (p[2]) cr.push('<a href="' + (p[2].indexOf("http") === 0 ? p[2] : C + p[2]) + '" target="_blank" rel="noopener">' + p[1].replace(/ \(.*\)$/, "") + "</a>");
       return '<img src="' + p[0] + '" alt="' + p[1] + '" />';
     }).join("");
     return '<li class="ph"><div class="phbox"><div class="phimgs">' + imgs + '</div><div class="phcap"><b>' + caps.join(" / ") + '</b><span class="cl">📷 다시 누르면 닫혀요</span></div>' + maps +
-      (cr.length ? '<div class="phcr">사진: Wikimedia Commons · ' + cr.join(", ") + "</div>" : "") + "</div></li>";
+      (cr.length ? '<div class="phcr">사진 출처: ' + cr.join(", ") + "</div>" : "") + "</div></li>";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".pb"); if (!b) return;
     var li = b.closest("li"), nx = li.nextElementSibling;
     if (nx && nx.classList.contains("ph")) { nx.remove(); b.classList.remove("on"); b.textContent = "📷"; b.setAttribute("aria-expanded", "false"); return; }
-    li.insertAdjacentHTML("afterend", phHtml(b.dataset.ph)); b.classList.add("on"); b.textContent = "✕"; b.setAttribute("aria-expanded", "true");
+    li.insertAdjacentHTML("afterend", phHtml(b.dataset.ph, b.dataset.mq, b.dataset.ml)); b.classList.add("on"); b.textContent = "✕"; b.setAttribute("aria-expanded", "true");
   });
 
   /* ---------- 여행지 데이터 ---------- */
@@ -456,18 +489,29 @@
     },
     pq: {
       name: "푸꾸옥", emo: "🌅", doc: "pq2027", poster: "pq-schedule.png", file: "phuquoc-trip-schedule.png",
-      asof: "항공권·호텔 요금은 오늘 Google 항공편·호텔에서 실시간 조회한 값이에요. 예약할 때 달라질 수 있어요. 확정이 아니라 <u>투표용 초안</u>이에요.",
-      air: "선푸꾸옥항공", airShort: "선푸꾸옥항공 직항", out: ["12:25", "16:25", "6시간 (현지 시각)"], ret: ["02:40", "09:55", "3/15(월) 새벽 출발 (현지 시각)"],
-      hotelName: "라 페스타 푸꾸옥 큐리오 컬렉션 바이 힐튼", hotelNote: "5성 · 선셋타운 한가운데 · 1박 316,656원 · 4.7점(3.3천 리뷰)", hotelImg: "img/pq_lafesta.jpg",
-      money: [["✈️ 항공권 (선푸꾸옥항공 10명)", 4780967], ["🏨 숙소 (라 페스타 2박·3실)", 1899936], ["🚐 현지 교통·입장권 (예상)", 650000], ["🍽️ 식비·마트·쇼핑 (예상)", 650000]],
-      spare: 400000, total: 8380903, perAdult: 1397000,
-      foot: "※ 시간은 모두 현지 시각 (푸꾸옥은 한국보다 2시간 느려요)<br />※ 항공권 = 성인 왕복 525,381원 × (성인 6 + 아이 3 + 아기 1은 성인가의 10%) · 호텔은 2인 1실 기준이라 아이 추가 요금이 붙을 수 있어요<br />※ 현지 교통·입장권·식비는 예상치 · 2026-12-05 Google 항공편·호텔 조회 기준",
-      pros: "노을·케이블카·워터파크 등 볼거리 · 같은 돈에 리조트 숙소", cons: "비행 6시간 · 라운지 없음(식비 따로)",
+      asof: "항공·숙소·사파리 요금은 2026-12-05 공식 사이트 조회 기준이에요. 예약할 때 달라질 수 있어요. 확정이 아니라 <u>투표용 초안</u>이에요.",
+      air: "썬푸꾸옥", airShort: "썬푸꾸옥 직항", out: ["06:25", "10:25", "9G457 · 6시간 · 기내식 (현지 시각)"], ret: ["02:40", "09:55", "3/15(월) 새벽 · 9G450 · 기내식"],
+      hotelName: "소나시 리조트 · 디럭스 트윈 3실", hotelNote: "롱비치 앞 · 300m 라군풀 · 니모 키즈클럽 · 해변 불쇼 · 공항 무료 셔틀 15분", hotelImg: "img/pq_lagoon.jpg",
+      money: [["✈️ 항공 (썬푸꾸옥 왕복 · 10명)", 4704600], ["🏨 숙소 (소나시 디럭스 3실 · 2박)", 1520065], ["🍳 아동 조식 (만 6~11세 3명 · 2회)", 72000], ["🦒 빈펄 사파리 (입장 + VIP 투어)", 575000], ["🚐 16인승 전용 밴 (2·3일차 이동)", 130000], ["🍽️ 현지 식비·카페·야시장 (6끼)", 600000], ["💆 출국 전 유미 스파 (성인 6 · 키즈 3)", 220000]],
+      spare: 0, total: 7821665, perAdult: 1304000,
+      moneySub: "항공·숙소·조식·사파리VIP·이동·식비·스파 포함 · 사전좌석·개인쇼핑 별도",
+      totalNote: "항공·숙소·조식·사파리VIP·이동·식비·스파 포함<br />성인 6명 기준 1인당 약 <b>130만원</b> (좌석 지정 시 +최대 27만원)",
+      extra: '<h2 class="sec-title">🏝️ 소나시 리조트 핵심 안내</h2><p class="sec-sub">라군풀 · 키즈클럽 · 불쇼</p><ul class="inf">' +
+        '<li><b>🏊 라군풀 <small>07:00~19:00</small></b>해변까지 이어진 300m 야외 풀 + 유아풀 · 타월 무료 · 튜브는 유료(챙겨 가기 추천)</li>' +
+        '<li><b>🧸 니모 키즈클럽 <small>08:30~16:00</small></b>호텔동 로비 1층 · 무료(객실 호수 말하기) · 보호자 동반 · 베이비시터는 유료</li>' +
+        '<li><b>🔥 해변 불쇼 <small>20:00~20:30</small></b>리조트 해변 앞 \'소나시 비치 바\' · 화~일 20시(월 21시) · 무료 관람</li></ul>' +
+        '<h2 class="sec-title" style="margin-top:16px">📍 주요 위치 & 이동 시간</h2><p class="sec-sub">소나시 · 즈엉동 기준</p><table class="mv">' +
+        '<tr><td>공항 ↔ 소나시 리조트</td><td>차로 15분<small>무료 셔틀</small></td></tr>' +
+        '<tr><td>소나시 ↔ 즈엉동 (유미 스파)</td><td>차로 20~25분</td></tr>' +
+        '<tr><td>소나시 ↔ 킹콩마트 소나시점</td><td>도보 5분<small>22:30 마감</small></td></tr>' +
+        '<tr><td>메오 키친 ↔ 킹콩마트 · 안바</td><td>도보 6~9분<small>공항까지 23분</small></td></tr></table>',
+      foot: "※ 시간은 모두 현지 시각 (푸꾸옥은 한국보다 2시간 느려요)<br />※ 2026-12-05 공식 사이트 조회 기준 · 사전 좌석·개인 쇼핑은 별도<br />※ 예약을 2개로 나누면(8명 + 유아 동반 2명) 온라인 무료 좌석 배정 가능",
+      pros: "라군풀·키즈클럽·불쇼 · 빈펄 사파리 VIP · 마사지 2번 · 괌보다 저렴", cons: "새벽 6:25 출발 · 비행 6시간 · 마지막 날 밤늦게까지 일정",
       days: [
-        ["도착 · 선셋타운 노을", [["12:25", "인천 출발 (선푸꾸옥항공 직항)", "pq_plane"], ["16:25", "푸꾸옥 도착 · 한인 밴 타고 호텔", "pq_airport"], ["17:30", "라 페스타 체크인 (선셋타운)", "pq_lafesta"], ["18:00", "키스 브릿지 노을 산책", "pq_kiss"], ["19:30", "선셋타운 저녁 & 야간 쇼 구경", "pq_night"]]],
-        ["혼텀 섬 하루 · 워터파크", [["08:00", "호텔 조식", "buffet"], ["09:30", "혼텀 케이블카 (바다 위를 건너는 케이블카)", "pq_cable"], ["10:30", "<span class=ch>택1</span>아쿠아토피아 워터파크 / 혼텀 해변", "pq_aqua"], ["13:00", "혼텀 섬 안에서 점심", "pq_station"], ["15:30", "케이블카로 복귀 · 호텔 수영장 휴식", "pq_lafesta"], ["18:00", "선셋타운 노을 & 저녁", "pq_kiss2"], ["20:30", "다같이 야식 & 산책 자유", "pq_town"]]],
-        ["시내 투어 · 야시장 · 새벽 출국", [["08:00", "호텔 조식", "buffet"], ["09:30", "<span class=ch>택1</span>호텔 수영장 / 선셋타운 산책", "pq_town"], ["12:00", "체크아웃 & 짐 보관", "bell"], ["12:30", "한인 밴 투어 출발", "van"], ["13:00", "사오 비치 (하얀 모래 해변)", "pq_sao"], ["15:00", "진꺼우 사원 (바닷가 바위 위 사원)", "pq_dinh"], ["16:00", "즈엉동 시내 · 카페 휴식", "pq_coast"], ["18:00", "푸꾸옥 야시장 구경 & 해산물 저녁", "pq_market"], ["20:30", "<span class=ch>선택</span>가족 마사지", "pq_massage"], ["22:30", "호텔 복귀 · 짐 찾기", "pq_lafesta"], ["23:30", "한인 밴 타고 공항 이동", "pq_airport"]]],
-        ["새벽 귀국", [["02:40", "푸꾸옥 출발 (선푸꾸옥항공)", "pq_plane"], ["09:55", "인천국제공항 도착 (한국 시각)", "icn"]]]
+        ["도착 · 오케이 비스트로 · 로로베이커리 · 수영 · 39K", [["06:25", "인천 T1 출발 (썬푸꾸옥 9G457 · 6시간 직항 · 기내식)", "pq_plane"], ["10:25", "푸꾸옥 공항 도착 & 입국 수속", "pq_airport"], ["11:15", "리조트 이동 (소나시 무료 공항 셔틀 15분) & 짐 보관", "pq_resort", ["소나시 리조트", "Sonasea Phu Quoc resort"]], ["12:00", "점심 · 오케이 비스트로 (쌀국수·볶음밥·반쎄오·모닝글로리·해산물볶음국수)", "pq_pho+pq_banhxeo", ["오케이 비스트로", "OK Bistro Phu Quoc"]], ["13:30", "휴식 · 로로베이커리 앤 카페 (생망고빙수 · 에어컨 실내 휴식)", "pq_bingsu", ["로로베이커리", "Lolo Bakery Phu Quoc"]], ["15:00", "객실 체크인 (디럭스 트윈룸 3실) & 수영복 환복", "pq_room"], ["15:30", "호텔 수영 · 300m 라군풀 & 키즈풀 (07:00~19:00)", "pq_lagoon"], ["17:30", "리조트 비치 노을 산책 & 소나시 야시장 크록스 · 기념품 구경", "pq_sunset+pq_icecream", ["소나시 야시장", "Sonasea Night Market Phu Quoc"]], ["19:00", "저녁 · 소나시 야시장 39K Seafood & BBQ (새우구이·오징어튀김·스무디)", "pq_bbq+pq_squid", ["39K Seafood & BBQ", "39K Seafood BBQ Phu Quoc"]], ["20:30", "야시장 구경 후 리조트 복귀 & 취침", "pq_market"]]],
+        ["빈펄 사파리 VIP · 킹콩마트 · 호텔 수영 · 마사지 · 불쇼", [["07:30", "리조트 조식 (에센스 레스토랑 06:00~10:30 · 1회차)", "buffet"], ["09:00", "빈펄 사파리 출발 (16인승 전용 밴 픽업 · 50분)", "pq_van16"], ["10:00", "빈펄 사파리 관람 (VIP 60분 · 사파리 버스 · 기린 레스토랑 · 2시간 30분)", "pq_safari+pq_giraffe", ["빈펄 사파리", "Vinpearl Safari Phu Quoc"]], ["12:30", "소나시 복귀 출발 → 13:20 도착 (전용 밴 종료)", "pq_van16"], ["13:20", "점심 · 소나시 거리 식당 (약 7만 원)", "pq_comtam"], ["14:15", "킹콩마트 소나시점 (숙소 간식·맥주만 20분 · 객실 보관)", "pq_mart", ["킹콩마트 소나시점", "KingKong Mart Sonasea Phu Quoc"]], ["14:40", "호텔 수영 · 라군풀 & 니모 키즈클럽 (여유 있게 ~17:00)", "pq_lagoon+pq_kids"], ["17:15", "소나시 야시장 거리 마사지 (90분 · 라온 스파·달루나 스파 · 키즈 포함)", "pq_massage", ["소나시 마사지 스파", "Sonasea spa massage Phu Quoc"]], ["18:45", "저녁 · 소나시 야시장 식당 (추후 확정 · 약 16만 원)", "pq_market"], ["20:00", "리조트 복귀 & 해변 불쇼 관람 (소나시 비치 바 · 무료 · 30분)", "pq_fire"], ["20:30", "객실 복귀 후 킹콩마트 간식 먹으며 마무리 & 취침", "pq_mart"]]],
+        ["호텔 수영 · 즈엉동(메오키친·안바·라커이) · 유미 스파", [["07:30", "리조트 조식 (에센스 레스토랑 06:00~10:30 · 2회차)", "buffet"], ["09:30", "호텔 수영 · 마지막 오전 물놀이 & 짐 정리", "pq_lagoon"], ["12:00", "객실 체크아웃 → 즈엉동 유미 스파 이동 (차량 약 25분)", "pq_van16"], ["12:30", "유미 스파 캐리어 무료 보관 (10명 · 장시간 보관 카톡 사전 확인)", "bell", ["유미 스파", "Yumi Spa Phu Quoc"]], ["12:45", "킹콩마트 본점 집중 쇼핑 (선물 · 기념품 한 번에 · 캐리어 보관)", "pq_mart", ["킹콩마트 본점", "KingKong Mart Duong Dong Phu Quoc"]], ["14:00", "점심 · 메오 키친 (쌀국수 · 돼지떡갈비꼬치 · 반쎄오 · 모닝글로리)", "pq_nem+pq_pho", ["메오 키친", "Meo Kitchen Phu Quoc"]], ["15:15", "카페 · 안바 커피 (초록 정원형 카페 휴식 · 도보 9분)", "pq_cafe", ["안바 커피", "An Ba Coffee Phu Quoc"]], ["16:30", "옥센 비치 바 & 클럽 · 노을 감상 · 음료 · 아이들 모래놀이 (~18:00)", "pq_ddsun", ["옥센 비치 바", "Ocsen Beach Bar Phu Quoc"]], ["18:15", "저녁 · 라커이 (에어컨 룸 · 해산물볶음밥 · 모닝글로리 · 부채새우 · 오징어튀김)", "pq_friedrice+pq_raumuong", ["라커이", "Ra Khoi Phu Quoc"]], ["20:30", "유미 스파 마사지 (90분 · 키즈 포함) + 샤워 & 캐리어 정리", "pq_massage", ["유미 스파", "Yumi Spa Phu Quoc"]], ["22:45", "유미 스파 공항 샌딩 탑승 → 23:10 공항 도착 (10명 차량 사전 확인)", "pq_airport"]]],
+        ["새벽 출발 · 오전 인천 도착", [["02:40", "푸꾸옥 출발 (썬푸꾸옥 9G450 · 5시간 15분 직항 · 기내식)", "pq_plane"], ["09:55", "인천 T1 도착 · 해산", "icn"]]]
       ]
     }
   };
@@ -497,12 +541,13 @@
     $("#tripCard").innerHTML = '<h2 class="sec-title">✈️ 항공 · 🏨 숙소</h2>' +
       '<div class="leg2"><div class="lg"><small>가는 날 3/12(금) · ' + d.airShort + "</small><b>" + d.out[0] + " → " + d.out[1] + "</b><span>" + d.out[2] + '</span></div><div class="lg"><small>오는 날 · ' + d.airShort + "</small><b>" + d.ret[0] + " → " + d.ret[1] + "</b><span>" + d.ret[2] + "</span></div></div>" +
       '<div class="hotel2"><img src="' + d.hotelImg + '" alt="" /><div><b>' + d.hotelName + "</b><small>" + d.hotelNote + "</small></div></div>";
-    $("#moneyCard").innerHTML = '<h2 class="sec-title">예상 경비 요약 <small style="font-size:13px;color:var(--sub);font-weight:700">(10명 기준)</small></h2><p class="sec-sub">여유금 포함 총 예산 · 2026-12-05 조회 기준</p><div class="budget-grid">' +
+    $("#moneyCard").innerHTML = '<h2 class="sec-title">예상 경비 요약 <small style="font-size:13px;color:var(--sub);font-weight:700">(10명 기준)</small></h2><p class="sec-sub">' + (d.moneySub || "여유금 포함 총 예산 · 2026-12-05 조회 기준") + '</p><div class="budget-grid">' +
       d.money.map(function (m) { return '<div class="bi"><small>' + m[0] + "</small><b>" + won(m[1]) + "</b></div>"; }).join("") +
-      '</div><div class="total"><small>예상 총비용 ' + won(d.total - d.spare) + " + 여유금 " + won(d.spare) + "<br />성인 6명 기준 1인당 약 <b>" + won(d.perAdult) + '</b></small><span class="big">총 ' + won(d.total) + "</span></div>";
+      '</div><div class="total"><small>' + (d.totalNote || "예상 총비용 " + won(d.total - d.spare) + " + 여유금 " + won(d.spare) + "<br />성인 6명 기준 1인당 약 <b>" + won(d.perAdult) + "</b>") + '</small><span class="big">총 ' + (d.spare ? "" : "약 ") + won(d.total) + "</span></div>";
+    $("#extraCard").hidden = !d.extra; $("#extraCard").innerHTML = d.extra || "";
     $("#days").innerHTML = d.days.map(function (dd, i) {
       return '<section class="card day reveal"><div class="day-h"><span class="tag ' + TC[i] + '">' + DT[i] + "</span><h3>" + dd[0] + '</h3></div><ul class="tl" style="--dot:' + DOT[i] + '">' +
-        dd[1].map(function (it) { return "<li><time>" + it[0] + "</time><span>" + it[1] + '</span><button type="button" class="pb" data-ph="' + it[2] + '" aria-expanded="false" aria-label="사진 보기">📷</button></li>'; }).join("") + "</ul></section>" + (i === 1 ? ARC : "");
+        dd[1].map(function (it) { return "<li><time>" + it[0] + "</time><span>" + it[1] + '</span><button type="button" class="pb" data-ph="' + it[2] + '"' + (it[3] ? ' data-mq="' + it[3][1] + '" data-ml="' + it[3][0] + '"' : "") + ' aria-expanded="false" aria-label="사진 보기">📷</button></li>'; }).join("") + "</ul></section>" + (i === 1 ? ARC : "");
     }).join("");
     $("#foot").innerHTML = d.foot;
     $("#voteTitle").textContent = "🗳️ " + d.emo + " " + d.name + " 일정, 어때요?";
@@ -519,6 +564,7 @@
     var g = D.guam, p = D.pq;
     function row(label, a, b) { return '<tr><th class="r">' + label + "</th><td>" + a + "</td><td>" + b + "</td></tr>"; }
     var cheaper = g.total <= p.total ? "g" : "p";
+    function rest(d) { return d.money.slice(2).reduce(function (t, m) { return t + m[1]; }, 0); }
     $("#cmpTable").innerHTML = '<thead><tr><th class="r"></th><th class="gc">🌴 괌</th><th class="pc">🌅 푸꾸옥</th></tr></thead><tbody>' +
       row("항공", g.airShort, p.airShort) +
       row("가는 편", "<b>" + g.out[0] + "</b> 출발<br/>" + g.out[1] + " 도착", "<b>" + p.out[0] + "</b> 출발<br/>" + p.out[1] + " 도착 (현지)") +
@@ -528,8 +574,8 @@
       row("숙소", g.hotelName, p.hotelName) +
       row("항공권", won(g.money[0][1]), won(p.money[0][1])) +
       row("숙소비", won(g.money[1][1]), won(p.money[1][1])) +
-      row("현지·식비", won(g.money[2][1] + g.money[3][1]), won(p.money[2][1] + p.money[3][1]) + " <small>(예상)</small>") +
-      '<tr class="tot"><th class="r">총액<br/><small style="font-weight:600">여유금 포함</small></th><td class="gc">' + won(g.total) + (cheaper === "g" ? '<span class="win">더 저렴</span>' : "") + '</td><td class="pc">' + won(p.total) + (cheaper === "p" ? '<span class="win">더 저렴</span>' : "") + "</td></tr>" +
+      row("현지 비용", won(rest(g)) + " <small>(교통·식비·쇼핑)</small>", won(rest(p)) + " <small>(조식·사파리·밴·식비·스파)</small>") +
+      '<tr class="tot"><th class="r">총액</th><td class="gc">' + won(g.total) + '<br/><small style="font-weight:600">여유금 40만 포함</small>' + (cheaper === "g" ? '<span class="win">더 저렴</span>' : "") + '</td><td class="pc">약 ' + won(p.total) + '<br/><small style="font-weight:600">좌석 지정 시 +최대 27만</small>' + (cheaper === "p" ? '<span class="win">더 저렴</span>' : "") + "</td></tr>" +
       row("1인당", "약 " + won(g.perAdult), "약 " + won(p.perAdult)) +
       row("좋은 점", g.pros, p.pros) +
       row("아쉬운 점", g.cons, p.cons) + "</tbody>";
